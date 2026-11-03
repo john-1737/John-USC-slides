@@ -1,6 +1,6 @@
 \documentclass{beamer}
 
-\newcommand{\week}{Week 9-a}
+\newcommand{\week}{Bonds - 1}
 
 \title{Fixed Income}
 \subtitle{Reference: Bodie et al, Ch 14}
@@ -39,51 +39,64 @@
     \frametitle{Outline}
 
     \begin{enumerate}
-        \item Time Value of Money
         \item Bond Characteristics
+        \item US Treasury Bonds
         \item Bond Prices
-        \item Bond Yields
+        \item Relationship between Bond Yields and Prices
         \item Excel Formulas
         \item Numerical Soliving Methods
     \end{enumerate}
 \end{frame}
 
 
-
 \begin{frame}[t]
-    \frametitle{2. Bond Characteristics}
-    \framesubtitle{Principal}
+    \frametitle{1. Bond Characteristics}
+    \section{Bond Characteristics}
+    \framesubtitle{Bond Principal}
 
-    At maturity the bond issuer repays the principal of the bond.\\
-    \vspace{1em}
-    Also referred to as the 'par value' or 'face value' of the bond.\\
-    \vspace{1em}
-    Most bonds -- including US Treasury bonds and corporate bonds -- 
-    typically have par values of \$1,000.  
-    For the purposes of examples and Excel formulas, \$100 is also commonly used for the par value.
-    
-\end{frame}
-
-
-\begin{frame}[t]
-    \frametitle{2. Bond Characteristics}
-    \framesubtitle{Coupons}
-
-    The bond issuer makes regular payments to bond holder.  
-    These payments are called 'coupon payments.'   The coupon rate usually doesn't change over the life of the bond (hence the term 'fixed income').\\
-    $$\text{Coupon} = \text{Coupon Rate (\%)} \cdot \text{Par Value}$$
-    Bonds commonly pay coupons 'semi-annually', or twice per year.\\
-    \vspace{1em}
+    \textbf{Bond Principal}
     \begin{itemize}
-        \item Semi-annual coupon payment = $\frac{\text{Annual Coupon Rate}}{2} \times \text{Par Value}$
-        \item Bond math often assumes semi-annual compounding.   
+        \item When the bond matures, the issuer repays the bond’s “par value” (or, equivalently, its “face value” or the "principal").   
+        \begin{itemize}
+            \item Par value is usually $\$1,000$
+            \item For Excel use par value equal to \$100
+        \end{itemize}
+        \item The bond is usually issued ”at par”.  This means that the bond price when the bond is issued is usually \$1,000. 
+        \begin{itemize}
+            \item After issuance, the bond price may not necessarily be \$1000.   More on this later.
+        \end{itemize}
     \end{itemize}
 
 \end{frame}
 
+
 \begin{frame}[t]
-    \frametitle{2. Bond Characteristics}
-    \framesubtitle{Coupons}
+    \frametitle{1. Bond Characteristics}
+    \framesubtitle{Bond Coupons}
+
+    \textbf{Bond Coupons}
+    \begin{itemize}
+        \item In addition to repaying the par value, issuers make regular interest payments.  These are called “coupons”.
+        \item Annual coupons amounts are expressed in $\%$ of the par value. 
+        \begin{itemize}
+            \item The dollar amount of the coupon is: $\text{Coupon} = \text{Coupon Rate (\%)} \cdot \text{Par Value}$
+            \item For example, a bond with a $4.25\%$ coupon and par value of $\$1,000$ will have annual interest payments of $\$42.5$
+        \end{itemize}
+        \item Coupons are usually paid semi-annually, which means they are paid two times per year.  The amount of each payment is $\frac{1}{2}$ of the annual amount  
+        \begin{itemize}
+            \item In the example above, the semi-annual coupon would be $\$22.25$ 
+        \end{itemize}
+        \item Bond math usually assumes semi-annual compounding
+
+    \end{itemize}
+
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{2. US Treasury Bonds}
+    \section{US Treasury Bonds}
+    \framesubtitle{US Treasury Bonds}
 
     \centering
     \includegraphics[width=0.8\textwidth]{figures/ch14_coupons.png}
@@ -91,42 +104,26 @@
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{2. Bond Characteristics}
-    \framesubtitle{Security - US Treasury Bonds}
+    \frametitle{2. US Treasury Bonds}
+    \framesubtitle{Full faith and credit}
 
-    US Treasury bonds are  Backed by the full faith and credit of the US government.  Often referred to as "risk-free".\\
+    US Treasury bonds are backed by the full faith and credit of the US government.  While US Treasury bonds are some times referred to as "risk-free" assets, you need to be very careful with that term.\\
     \vspace{1em}
-    
-    This refers only to \underline{default risk}\\
-    \vspace{1em}
-    
-    Still subject to other risks:
+
+    \begin{itemize}
+        \item US Treasury bonds do not have any \textbf{default risk}.  Investors will be paid back.
+        \item However, investors are subject to other risks:
         \begin{itemize}
-            \item \textbf{Interest rate risk:} Bond prices fall when rates rise
+            \item \textbf{Interest rate risk:} Bond prices changes when market interest rates change.  Changes can lead to total return losses or gains in any one period.  Therefore, there can be substantial volatility in bond returns.
             \item \textbf{Inflation risk:} Real purchasing power may decline
+            \item \textbf{Reinvestment risk:} The return on the reinvested coupons may be lower or higher than the expected return at the time of purchase.
         \end{itemize}
-
-\end{frame}
-
-
-\begin{frame}[t]
-    \frametitle{2. Bond Characteristics}
-    \framesubtitle{Prices}
-
-    Bond prices are set in the market.\\
-    \vspace{1em}
-    The \textbf{Clean Price} is the quoted market price and \textit{excludes} accrued since the last coupon payment.\\
-    \vspace{1em}
-    The \textbf{Dirty Price} is the total price paid by the buyer and \textit{includes} the value of interest accrued since the last coupon payment.\\
-    \vspace{1em}
-     $$\text{Dirty Price} = \text{Clean Price} + \text{Accrued Interest}$$
-    \vspace{1em}
-    Bond quotes in newspapers/Bloomberg refer to the clean price.
+    \end{itemize}
 
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{2. Bond Characteristics}
+    \frametitle{2. US Treasury Bonds}
     \framesubtitle{US Treasury Auctions}
 
     \textbf{Auction Frequency:}
@@ -152,7 +149,7 @@
 \end{frame}
 
 \begin{frame}
-    \frametitle{2. Bond Characteristics}
+    \frametitle{2. US Treasury Bonds}
     \framesubtitle{US Treasury Auctions}
 
     \centering
@@ -161,7 +158,7 @@
 \end{frame}
 
 \begin{frame}
-    \frametitle{2. Bond Characteristics}
+    \frametitle{2. US Treasury Bonds}
     \framesubtitle{US Treasury Auctions}
 
     \centering
@@ -171,22 +168,24 @@
 
 \begin{frame}
     \frametitle{3. Bond Prices}
+    \section{Bond Prices}
+    \subsection{Generic Pricing Formula}
     \framesubtitle{Generic Pricing Formula}
 
     Generic pricing formula:
     $$
-    \text{Bond Price} = \sum_{t=1}^{T} \frac{C}{(1 + y)^t} + \frac{FV}{(1 + y)^T}
+    \text{Bond Price} = \sum_{i=1}^{N} \frac{C}{(1 + y)^i} + \frac{\text{Par}}{(1 + y)^N}
     $$
 
-    where $C$ is the coupon amount and $FV$ is the payment due at maturity.\\
+    where $C$ is the coupon amount in dollars and Par is the payment due at maturity.\\
     \vspace{1em}
 
     Calculating the price requires the following inputs:
     \begin{enumerate}
-        \item Number of coupon payments ($T$)
+        \item Number of coupon payments ($N$)
         \item Discount rate or yield ($y$).   Typically this the the market interest rate on the bond.
-        \item The par value ($FV$)
-        \item The coupon amount ($C$), usually Coupon Rate x Face Value.
+        \item The par value (Par)
+        \item The coupon amount ($C$), usually Coupon Rate x Par Value.
     \end{enumerate}
 
 \end{frame}
@@ -198,30 +197,42 @@
     Things to remember:
     \begin{itemize}
         \item The $y$ in this equation is more precisely the 'yield to maturity.'
+        \item The "yield to maturity" is defined as the discount rate that sets the present value of bond payments equal to the market price.
         \item Bodi et al use $r$ for the discount rate, 
     whereas I use $y$ for the yield.   They are the same thing. 
-        \item  Be careful to account for semi-annual coupon payments
         \item Be careful to distinguish between coupon payments and 
     the market interest rates.
     \end{itemize}
+
+    \blfootnote{If you are doing this for real, you will need to account for semi-annual coupon payments.  In the problems for this class, we'll generally do annual compounding, unless otherwise specified, in order to make it easier}
+    
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Bond Prices}
+    \framesubtitle{Generic Pricing Formula}
+
+    We are going to examine the pricing formulas for three types of bonds:
+    \begin{enumerate}
+        \item Zero Coupon Bond
+        \item Perpetuity
+        \item Coupon Bond
+    \end{enumerate}
 
 \end{frame}
 
 \begin{frame}[t]
     \frametitle{3. Bond Prices}
-    \framesubtitle{Zero Coupon Bonds}
+    \subsection{Zero Coupon Bond}
+    \framesubtitle{Zero Coupon Bond}
 
-    Zero coupon bonds have no coupons, and therefore easier math. \\
-    $$\text{Zero Coupon Price} = \frac{FV}{(1 + r)^T}$$  
-    \vspace{4em}
-    %\vspace*{\fill}
-    \vfill
-    \rule{0.3\textwidth}{0.4pt}
-    %\vspace{0.2em}
-    \scriptsize
+    A \textbf{zero coupon bond} has no coupons. This simplifies the math considerably.\\
+    $$\text{Zero Coupon Price} = \frac{\text{Par}}{(1 + y)^N}$$  
 
-    Zero coupon bonds have other nice characteristics too, as we'll discuss in the lecture on duration and convexity.  
-    Zero coupon Treasury bonds are also referred to as "Ps" or as "STRIPS" because they can be created by "stripping" a normal, coupon bond into separate parts.\\
+    \vspace{1em}
+    Zero coupon Treasury bonds are also referred to as "Ps" or as "STRIPS".  They can be created by "stripping" a normal, coupon bond into separate parts.
+
+    \blfootnote{Zero coupon bonds have other nice characteristics too, as we'll discuss in the lecture on duration and convexity.}
 
 \end{frame}
 
@@ -236,36 +247,161 @@
 
 \begin{frame}[t]
     \frametitle{3. Bond Prices}
-    \framesubtitle{Prices and Yields are Inversely Related}
+    \subsection{Perpetuity}
+    \framesubtitle{Perpetuity}
 
-    \textbf{Bond prices and yields are inversely related}\\
-    \vspace{1em}
-    
-    \textit{Math}: The yield ($r$) appears in the denominator of the bond pricing equation.\\
-    $$\text{Bond Price} = \sum_{t=1}^{T} \frac{C}{(1 + r)^t} + \frac{FV}{(1 + r)^T}$$
-    \vspace{1em}
-    
-    \textit{Intuition}: The price is the present value.   
-    Higher yields (discount rates) reduce the present value of the future bond payments, leading to lower bond prices today.\\
+    A \textbf{perpetuity} makes a fixed payment in every period and has no maturity (therefore no principal payment).  For a fixed payment equal to $C$ the price of a perpetuity is as follows:
 
-\end{frame}
-
-\begin{frame}[t]
-    \frametitle{3. Bond Prices}
-    \framesubtitle{Coupon Bonds}
-
-    When the yield is equal to the coupon rate, the bond price is equal to the par value.\\
-    \vspace{1em}
-
-    Proof uses geometric series (we'll see this in the next lecture).\\
-    \vspace{1em}  
-    The intuition is that when the coupons equal the yield, 
-    the discount rate and the coupon payments (roughly) cancel eachother out.
+    \begin{align*}
+        \text{Perpetuity Price} &= \frac{C}{1+y} + \frac{C}{(1+y)^2} + \frac{C}{(1+y)^2} + \dots\\
+                    &= \sum_{i=1}^{\infty} \frac{C}{(1+y)^i}
+    \end{align*}
+    Using the same trick for infinite series that we used to find the Gordon Growth Model, it is straightforward to show:
+    $$\text{Perpetuity Price} = \frac{C}{y}$$
 
 \end{frame}
 
 \begin{frame}[t]
     \frametitle{3. Bond Prices}
+    \framesubtitle{Coupon Bond}
+    \subsection{Coupon Bond}
+
+    A \textbf{coupon bond} has a fixed maturity, and at that the investor makes a principal payment.  The price of the coupon bond is the sum of the present value of the coupons and the present value of the principal payment:
+    $$\text{Coupon Bond Price} = \text{PV(coupons)} + \text{PV(principal payment)}$$
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Bond Prices}
+    \framesubtitle{Coupon Bond}
+    
+    We can use the formula for a perpetuity to find the present value of a \textit{finite} set of $N$ fixed coupon payments, each of dollar amount $C$:
+
+    \begin{align*}
+        \text{PV(coupons)} &= \frac{C}{1+y} + \frac{C}{(1+y)^2} + \dots + \frac{C}{(1+y)^N} \\
+                &= \sum_{i=1}^{\infty} \frac{C}{(1+y)^i} - \sum_{i=N+1}^{\infty} \frac{C}{(1+y)^{i}} \\
+                &= \sum_{i=1}^{\infty} \frac{C}{(1+y)^i} - \frac{1}{(1+y)^N}\sum_{i=1}^{\infty} \frac{C}{(1+y)^{i}} \\
+                &= \frac{C}{y} - \frac{1}{(1+y)^n} \frac{C}{y} \\
+                &= \frac{C}{y} \left(1 - \frac{1}{(1+y)^N}\right) \\
+    \end{align*}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Bond Prices}
+    \framesubtitle{Coupon Bond}
+
+    Combining with present value of the principal payments
+
+    $$\text{Coupon Bond Price} = \frac{C}{y} \left(1 - \frac{1}{(1+y)^N}\right) + \frac{\text{Par}}{(1+y)^N}$$
+    \vspace{1em}
+    
+    Where $C$ is the dollar value of each coupon payment, and Par is the par value, or the principal payment made at maturity.
+
+\end{frame}
+
+\begin{practiceframe}
+    \frametitle{3. Bond Prices}
+    \framesubtitle{Practice}
+
+    \begin{enumerate}
+        \item Fill in the table below for the following zero-coupon bonds, all of 
+        which have par values of \$1,000
+        \begin{table}
+                \begin{tblr}{
+                    colspec = {lcc},
+                    hlines,
+                    vlines
+                }
+                Price & Maturity & Yield to Maturity \\
+                \$400 & 20 & -\\
+                \$500 & 20 & -\\
+                \$500 & 10 & - \\
+                - & 10 & 10\% \\
+                - & 10 & 8\%\\
+                \$400 & - & 8\%\\
+            \end{tblr}
+        \end{table}
+    \end{enumerate}
+
+\end{practiceframe}
+
+\begin{practiceframe}
+    \frametitle{3. Bond Prices}
+    \framesubtitle{Practice}
+    
+    \begin{enumerate}
+        \setcounter{enumi}{1}
+        \item Consider a bond paying a coupon rate of 10\% per year hen the 
+        market interest rate is 4\% year.   The bond has three years until 
+        maturity.   
+        \begin{enumerate}[a. ]
+            \item Find the bond's price today
+            \item Find the bond's price one year from now (assuming no change in market interest rate)
+            \item What is the total return on the bond?  (don't forget the income!)
+        \end{enumerate}
+    \end{enumerate}
+
+\end{practiceframe}
+
+\begin{frame}[t]
+    \frametitle{4. Bond Prices Over Time}
+    \section{Bond Prices Over Time}
+    \framesubtitle{Price at Time of Issuance}
+
+    When the coupon rate is equal to the yield, the bond price is equal to the par value.  Note that $C = \text{c}\cdot\text{Par}$ where $c$ is the coupon rate
+
+    \begin{align*}
+       \text{Price} &= \frac{c \cdot \text{Par}}{y} \left(1 - \frac{1}{(1+y)^N}\right) + \frac{\text{Par}}{(1+y)^N} \\
+       \text{if }& c = y \text{ then }\frac{c}{y} = 1, \text{ factor out Par and we have}\\
+       &= \text{Par} \left(1 - \frac{1}{(1+y)^N} + \frac{1}{(1+y)^N}\right) \\
+       & = \text{Par}
+    \end{align*}
+    
+     When bonds are issued, the coupon rate is chosen to be equal to the yield on the bond.  Bond prices are usually equal to par at time of issuance.
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{4. Bond Prices Over Time}
+    \framesubtitle{Clean v. Dirty Prices}
+
+    The \textbf{Clean Price} is the quoted market price and \textit{excludes} accrued since the last coupon payment.\\
+    \vspace{1em}
+    The \textbf{Dirty Price} is the total price paid by the buyer and \textit{includes} the value of interest accrued since the last coupon payment.\\
+    \vspace{1em}
+     $$\text{Dirty Price} = \text{Clean Price} + \text{Accrued Interest}$$
+    \vspace{1em}
+    Bond quotes in newspapers/Bloomberg refer to the clean price.
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{4. Bond Prices Over Time}
+    \framesubtitle{Price at Maturity}
+    
+    At maturity, the "clean" bond price is equal to the par value, because at maturity there is no more discounting. (and the clean price ignores the coupons)\\
+    \vspace{1em}
+    Notice as the bond maturity approaches, the impact of the discounting diminishes.  As a result, there is a the tendency for the price to approach par value as the bond
+    approaches maturity.   This is referred to as the \textit{pull to par}. 
+    
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{4. Bond Prices Over Time}
+    \framesubtitle{Price During the Life of the Bond}
+
+    \begin{itemize}
+        \item The price at any time during the life of the bond is a function of the yield.
+        \item An increase in the yield causes the price to decline, while a decrease in yield causes the price to rise.
+        \item A bond with a yield that is \textbf{above} the coupon rate will have a price \textbf{below} par.   This is known as a "discount bond"
+        \item A bond with a yield that is \textbf{below} the coupon rate will have a price \textbf{above} par.   This is known as a "premium bond"
+    \end{itemize}
+
+\end{frame}
+
+
+\begin{frame}[t]
+    \frametitle{4. Bond Prices Over Time}
     \framesubtitle{Coupon Bonds}
 
     \centering
@@ -274,7 +410,7 @@
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{3. Bond Prices}
+    \frametitle{4. Bond Prices Over Time}
     \framesubtitle{Coupon Bonds}
 
     \centering
@@ -283,18 +419,7 @@
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{3. Bond Prices}
-    \framesubtitle{Pull to par}
-
-    At maturity, the bond price is equal to the face value.\\
-    \vspace{1em}
-    The tendency of the bond price to approach face value as the bond
-    approaches maturity is the \textit{pull to par}.  Note that tendency in the graphs on prevous slides.
-    
-\end{frame}
-
-\begin{frame}[t]
-    \frametitle{3. Bond Prices}
+    \frametitle{4. Bond Prices Over Time}
     \framesubtitle{Pull to par}
 
     \centering
@@ -302,19 +427,44 @@
 
 \end{frame}
 
-\begin{frame}[t]
-    \frametitle{4. Bond Yields}
-    \framesubtitle{Formula and calculations}
+\begin{practiceframe}[t]
+    \frametitle{4. Bond Prices Over Time}
+    \framesubtitle{Practice}
 
-    If the bond price is known, the bond yield can be calculated 
-    using the pricing equation and solving for $y$:
-   $$\text{Bond Price} = \sum_{t=1}^{T} \frac{C}{(1 + y)^t} + \frac{FV}{(1 + y)^T}$$
-    In most cases, there is no closed form expression for $y$.   Numerical solving methods must be used instead.
+    \begin{enumerate}
+        \item Consider a bond with a 10\% coupon and a yield to maturity of 8\%.   If the 
+        bond's yield to remains constant, then in one year will the bond price be higher, 
+        lower, or unchanged?   Why?
+        \item Assume you have a 1-year investment horizon and are trying to choose among three US Treasury bonds.  The first is a zero-coupon bond, the second has an 5\% coupon, and the third has a 10\% coupon.  All three have two years to maturity. 
+        \begin{enumerate}[a. ]
+            \item If all three bonds are now priced to yield 8\%, what are the prices of the three bonds?
+            \item If you expect the yield to maturity to be 8\% at the beginning of next year, what will be the price of each bond be?
+            \item What is your holding period return on each bond?
+            \item Recalculate your answer to the previous two questions if you expect the yield to maturity to be 7\% at the beginning of next year.
+        \end{enumerate}
+    \end{enumerate}
+
+\end{practiceframe}
+
+\begin{frame}[t]
+    \frametitle{5. Bond Prices And Yields}
+    \section{Bond Prices and Yields}
+    \framesubtitle{Prices and Yields are Inversely Related}
+
+    \textbf{Bond prices and yields are inversely related}\\
+    \vspace{1em}
+    
+    \textit{Math}: The yield ($y$) appears in the denominator of the bond pricing equation.\\
+    $$\text{Bond Price} = \sum_{i=1}^{N} \frac{C}{(1 + y)^i} + \frac{\text{Par}}{(1 + y)^N}$$
+    \vspace{1em}
+    
+    \textit{Intuition}: The price is the present value.   
+    Higher yields (discount rates) reduce the present value of the future bond payments, leading to lower bond prices today.\\
 
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{4. Bond Yields}
+    \frametitle{5. Bond Prices And Yields}
     \framesubtitle{Yields v Prices}
 
     \centering
@@ -323,7 +473,7 @@
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{4. Bond Yields}
+    \frametitle{5. Bond Prices And Yields}
     \framesubtitle{Yields v Prices}
 
     \centering
@@ -332,7 +482,7 @@
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{4. Bond Yields}
+    \frametitle{5. Bond Prices And Yields}
     \framesubtitle{Yields v Prices}
 
     \textit{Bond yields and prices are inversely related.}\\
@@ -348,7 +498,8 @@
 \end{frame}
 
 \begin{excelframe}[t]
-    \frametitle{5. Excel}
+    \frametitle{6. Excel}
+    \section{Excel}
     \framesubtitle{PRICE()}
 
  \texttt{=PRICE(settlement, maturity, rate, yld, redemption, frequency, [basis])}
@@ -369,7 +520,7 @@
 \end{excelframe}
 
 \begin{excelframe}[t]
-    \frametitle{5. Excel}
+    \frametitle{6. Excel}
     \framesubtitle{YIELD()}
 
     \texttt{=YIELD(settlement, maturity, rate, pr, redemption, frequency, [basis])}
@@ -390,7 +541,7 @@
 \end{excelframe}
 
 \begin{excelframe}[t]
-    \frametitle{5. Excel}
+    \frametitle{6. Excel}
     \framesubtitle{Notes}
 
     Yield to maturity is returned as a decimal: 0.06 for 6\%.\\
@@ -402,7 +553,7 @@
 \end{excelframe}
 
 \begin{excelframe}[t]
-    \frametitle{5. Excel}
+    \frametitle{6. Excel}
     \framesubtitle{Notes}
 
     Coupon and Interest Rates are expected to be \textit{annual rates}.  Convention is that compounding is semi-annual, so \texttt{frequency=2}.\\
@@ -420,7 +571,8 @@
 \end{excelframe}
 
 \begin{foundframe}[t]
-    \frametitle{6. Numerical Solving Methods}
+    \frametitle{7. Numerical Solving Methods}
+    \section{Numerical Solving Methods}
     \framesubtitle{Overview}
 
     \textbf{Problem:} Many equations cannot be solved analytically
@@ -443,7 +595,7 @@
 \end{foundframe}
 
 \begin{foundframe}[t]
-    \frametitle{6. Numerical Solving Methods}
+    \frametitle{7. Numerical Solving Methods}
     \framesubtitle{Newton Raphson Method}
 
     \textbf{Method:} Start with initial guess, iteratively improve using derivatives
@@ -461,6 +613,5 @@
     \end{enumerate}
 
 \end{foundframe}
-
 
 \end{document}

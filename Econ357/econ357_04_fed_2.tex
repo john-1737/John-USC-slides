@@ -70,6 +70,7 @@
 
 \begin{frame}
     \frametitle{1. Review: Market for Money}
+    \section{Review: Market for Money}
 
     \centering
     \includegraphics[width=0.9\textwidth]{Econ357/figures/04_fed_2_mktmoney.png}
@@ -86,6 +87,7 @@
 
 \begin{frame}[t]
     \frametitle{2. Federal Reserve Balance Sheet}
+    \section{Federal Reserve Balance Sheet}
 
     \centering
 
@@ -165,6 +167,7 @@
 
 \begin{frame}[t]
     \frametitle{3. Monetary Base}
+    \section{Monetary Base}
     \framesubtitle{Open Market Operations}
     
     \begin{center}
@@ -268,7 +271,8 @@
 \end{frame}
     
 \begin{frame}[t]
-    \frametitle{4. Monetary Base}
+    \frametitle{4. Multiple Deposit Creation}
+    \section{Multiple Deposit Creation}
     \framesubtitle{Multiple Deposit Creation}
 
     In both open market operations and loans to financial institutions, the Fed creates reserves and expands the monetary base.  What do banks do with those reserves?
@@ -281,7 +285,7 @@
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{4. Monetary Base}
+    \frametitle{4. Multiple Deposit Creation}
 
     \vspace{-1em}
     \begin{center}
@@ -324,7 +328,7 @@
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{4. Monetary Base}
+    \frametitle{4. Multiple Deposit Creation}
 
     \vspace{-1em}
     \begin{center}
@@ -366,7 +370,7 @@
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{4. Monetary Base}
+    \frametitle{4. Multiple Deposit Creation}
 
     \vspace{-1em}
     \begin{center}
@@ -399,40 +403,74 @@
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{4. Monetary Base}
+    \frametitle{4. Multiple Deposit Creation}
 
         How much deposits can be created if the Fed expands its reserves? 
-        \vspace{1em}
-        
-        \textit{In theory, it could be a lot!}
     
     $$\text{Change in Deposits} = \frac{1}{\text{Required Reserve Ratio}} \times (\text{Change in Reserves})$$
+
+    or
+
+    $$\Delta D = \frac{1}{rr} \times \Delta R$$
+
+    Where $\Delta D$ is the change in deposits, $rr$ is the required reserves, and $\Delta R$ is the change in reserves
     
-    For a required reserve ratio of 0.1, the amount of deposits that could be created would be 10x the amount of reserves created.   
+
     
-    \blfootnote{SeenMankiw, page 329 for a proof of this formula)}
+    \blfootnote{See Mankiw, page 329 for a proof of this formula.  It uses infinite sums because $\Delta D = \Delta R \times [(1 + (1-rr) + (1-rr)^2 + (1-rr)^3 + ...$}
 
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{4. Monetary Base}
+    \frametitle{4. Multiple Deposit Creation}
 
-    In practice, the amount of deposits created by expanding reserves is much less.  Factors that affect how many deposits are created:
+     $$\Delta D = \frac{1}{rr} \times \Delta R$$
+
+    \begin{itemize}
+      \item \textit{In theory, the change in deposits could be huge!}
+      \item  For a required reserve ratio of 0.1, the amount of deposits that could be created would be 10x the amount of reserves created.   
+      \item If the Fed wanted to increase the amount of deposits, they could increase the amount of reserves.   They could also decrease the required reserve ratio ($rr$), which would also lead to more deposits
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{4. Multiple Deposit Creation}
+
+   The actual amount of deposits created by expanding reserves is reduced by the behavior of banks and individuals that affect the deposit creation process.  Factors that affect how many deposits are created:
 
     \begin{itemize}
         \item Banks could choose to hold excess reserves (either because there is no demand for loans, or because they are risk averse)
         \item Loan recipients could choose to hold currency rather than deposit in a bank
     \end{itemize}
     
-    Both of these would lead to \textit{fewer} deposits being created for the same amount of reserve expansions
+    Both of these factors would lead to \textit{fewer} deposits being created for the same amount of reserve expansions.  As a result, generally the amount of deposits created is much, much less than the theoretical increase presented on the previous slide
     \vspace{1em}
-    
-    The actual expansion of the monetary base reflects the required reserve ratio (i.e. higher required reserves leads to a \textit{smaller} expansion) and the behavior of banks and individuals (banks holding more excess reserves or individuals holding more currency leads to a \textit{smaller} expansion.)
+
 
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{4. Monetary Base}
+    \frametitle{4. Multiple Deposit Creation}
+    \framesubtitle{Money Multiplier}
+
+    The amount of money $M$ is related to the monetary base $MB$ by the following equation:
+
+    $$M = \frac{1+c}{rr+e+c} \times MB$$
+
+    Where $c$ is the ratio of currency to deposits held by individuals, $e$ is the ratio of \textit{excess} reserves to deposits held by banks, and $rr$ is the \textit{required} reserves to deposits held by banks.
+    \vspace{1em}
+
+    The \textbf{money multiplier} is then 
+
+    $$m = \frac{1+c}{rr+e+c}$$
+    
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{5. Monetary Base: Recent History}
+    \section{Monetary Base: Recent History}
 
     \begin{itemize}
         \item Monetary Base: Federal Reserve and US Treasury Liabilities
@@ -443,7 +481,7 @@
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{4. Monetary Base}
+    \frametitle{5. Monetary Base: Recent History}
 
     \centering
     \includegraphics[width=\textwidth]{Econ357/figures/04_fed_2_mbase.png}
@@ -451,7 +489,7 @@
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{4. Monetary Base}
+    \frametitle{5. Monetary Base: Recent History}
 
     \centering
     \includegraphics[width=\textwidth]{Econ357/figures/04_fed_2_mbase2.png}

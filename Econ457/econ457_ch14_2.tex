@@ -1,6 +1,6 @@
 \documentclass{beamer}
 
-\newcommand{\week}{Week 9-b}
+\newcommand{\week}{Bonds - 2}
 
 \title{Fixed Income, continued}
 \subtitle{Reference: Bodie et al, Ch 14}
@@ -38,13 +38,11 @@
 \begin{frame}
     \frametitle{Outline}
 
-    Review of Bond Yields, from previous class\\
 
     \vspace{1em}
     
     \begin{enumerate}
-        \item Geometric Series
-        \item Perpetuities and Coupon Bonds
+        \item Current Yield; Realized Compound Return
         \item Default Risk and Corporate Bonds
         \item Prepayment Risk and Mortgage Bonds
         \item Indexed bonds and TIPS
@@ -54,72 +52,83 @@
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{0. Yield - Review}
-    \framesubtitle{}
+    \frametitle{1. Current Yield; Realized Compound Return}
+    \section{Current Yield; Realized Compound Return}
+    \framesubtitle{Review}
 
     The bond pricing formula is:
      $$
-    \text{Bond Price} = \sum_{t=1}^{T} \frac{C}{(1 + y)^t} + \frac{FV}{(1 + y)^T}
+    \text{Bond Price} = \sum_{t=1}^{N} \frac{C}{(1 + y)^t} + \frac{\text{Par}}{(1 + y)^N}
     $$
 
-    The bond coupons ($C$) and face value ($FV$) are determined at the time the bond 
+    The bond coupons ($C$) and par value ($FV$) are determined at the time the bond 
     is issued and generally do not change (TIPS are the exception, see last section of this 
     lecture.)\\
     \vspace{1em}
-    The bond price and the yield ($y$) are set by the market.   These can and will change frequently 
-    due to changes in investor preferences and expectations.   
+    The bond price and the yield ($y$) are set by the market.   These can and will change frequently due to changes in investor preferences and expectations.   
 
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{0. Yield - Review}
-    \framesubtitle{}
+    \frametitle{1. Current Yield; Realized Compound Return}
+    \framesubtitle{Current Yield}
 
-    \vspace{-1em}
     \begin{itemize}
         \item The \textbf{yield to maturity} is the single interest rate that 
-        makes the present value of a bond's payments equal to its price.   It is 
-        the \textit{expected} rate of return that will be earned on the bond if it 
-        is bought now and held to maturity, assuming all coupons are reinvested and earn 
-        the yield to maturiy.
+        makes the present value of a bond's payments equal to its price.   
         \item The \textbf{current yield} is the annual coupon payment divided by the bond 
-        price.   As with yield to maturity, this is an indicator of \textit{expected} return of the bond.
-        \item The \textbf{holding period return} for a bond is defined in the normal way: 
-        income return plus capital gain return.
-        \item The \textbf{realized compound return} for a bond incorporates reinvestment of coupon 
-        payments.   It will equal the yield to maturity only in the case that 
-        coupon payments are reinvested at the same yield to maturity.   If the reinvestment rate 
-        changes through the life of the bond (likely) it may not equal the yield.
+        price.   
+        $$\text{Current Yield} = \frac{C}{P}$$
+        As with yield to maturity, this is an indicator of \textit{expected} return of the bond.
+        \item The current yield is not equal to yield to maturity.   They are two different concepts.  If somebody says "yield" they are most likely referring to yield to maturity.
     \end{itemize}
 
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{0. Yield - Review}
-    \framesubtitle{Example}
+    \frametitle{1. Current Yield; Realized Compound Return}
+    \framesubtitle{Current Yield}
+
+    \begin{itemize}
+        \item The yield to maturity is the \textit{expected} rate of return that will be earned on the bond if it is bought now and held to maturity, assuming all coupons are reinvested and earn the yield to maturiy.
+        \item The \textbf{realized compound return} for a bond incorporates reinvestment of coupon 
+        payments.   It will equal the yield to maturity only in the case that 
+        coupon payments are reinvested at the same yield to maturity.   If the reinvestment rate 
+        changes through the life of the bond (likely) it may not equal the yield.
+        \item The \textbf{holding period return} for a bond is defined in the normal way: 
+        income return plus capital gain return.   Note that for any given year over the life of the bond, the holding period return may be very different than the yield, due to price changes.
+    \end{itemize}
+        
+\end{frame}
+
+\begin{practiceframe}[t]
+    \frametitle{1. Realized Compound Return}
+    \framesubtitle{Practice}
 
     Consider a 2-year bond issued at par that has a 10\% annual coupon.  
     \vspace{-1em}
-        \begin{itemize}
+        \begin{enumerate}[a. ]
             \item Verify that if the first coupon is reinvested at a 10\% rate, then 
             the annualized rate of return on the bond is equal to 10\%.
             \item Remember that if the coupon rate is equal to the yield, the price is 
             equal to the par value.
             \item Now, imagine that at the end of year 1, market rates drop to 5\%.  
             \vspace{-1em}
-            \begin{itemize}
+            \begin{enumerate}[ i. ]
                 \item What is the realized compound return on this bond if the first coupon 
                 is reinvested at a 5\% interest rate?
-                \item What is the price of the bond at the end of year 1 if the yield falls to 5\%?   (Note: requires Excel or financial calculator)
+                \item What is the price of the bond at the end of year 1 if the yield falls to 5\%? 
                 \item What is the holding period return on the bond in the first year?   In the 
-                second year? (Note: requires Excel or financial calculator)
-            \end{itemize}
-        \end{itemize}
+                second year?
+            \end{enumerate}
+        \end{enumerate}
 
-\end{frame}
+    \blfootnote{This practice problem requires a financial calculator or Excel.   The midterm will not require these types of calculations, although the concept may be tested.}
+
+\end{practiceframe}
 
 \begin{frame}[t]
-    \frametitle{0. Yield - Review}
+    \frametitle{1. Current Yield; Realized Compound Return}
     \framesubtitle{Example}
 
     \centering
@@ -127,129 +136,7 @@
 
 \end{frame}
 
-\begin{foundframe}[t]
-    \frametitle{1. Geometric Series}
-    \framesubtitle{}
 
-    A \textbf{geometric series} is a sum of terms where each term is a constant multiple of the previous term.
-    \vspace{1em}
-
-    \textbf{General Form:}
-    $$S = a + ar + ar^2 + ar^3 + \ldots = \sum_{n=0}^{\infty} ar^n$$
-    where $a$ is the first term and $r$ is the common ratio.
-    \vspace{1em}
-    
-    \textbf{Convergence:} If $|r| < 1$, the infinite series converges to:
-    $$S = \frac{a}{1-r}$$
-    \vspace{1em}
-
-\end{foundframe}
-
-\begin{foundframe}[t]
-    \frametitle{1. Geometric Series}
-    \framesubtitle{Proof of Convergence}
-
-    If $|r| < 1$, then $S = \sum_{n=0}^{\infty} ar^n = \frac{a}{1-r}$\\
-    \vspace{1em}
-
-    \textbf{Proof:} Multiply both sides by $r$:
-    $$rS = ar + ar^2 + ar^3 + \ldots$$
-    \vspace{0.5em}
-
-    Subtract: $S - rS = a $ (note that all the other terms cancel)
-    \vspace{0.5em}
-
-    Factor out the $S$ on the left hand side: $S(1-r) = a$
-    \vspace{0.5em}
-
-    Therefore: $S = \frac{a}{1-r}$
-    \vspace{0.5em}
-
-\end{foundframe}
-
-\begin{frame}[t]
-    \frametitle{2. Perpetuities and Coupon Bonds}
-    \framesubtitle{Value of Perpetuity}
-
-    The present value of perpetuity can be represented by a geometric series:
-    $$PV(\text{perpetuity}) = \frac{c}{(1+r)} + \frac{c}{(1+r)^2} + \frac{c}{(1+r)^3} + \ldots$$
-    Where $c$ is the payment made in each period and $r$ is the appropriate discount rate.\\
-    \vspace{1em}
-    
-    Assume that $r > 0$ and let $d = \frac{1}{(1+r)} < 1$. Note that the first payment is discounted, 
-    so we need to start the series at $i=1$ instead of $i=0$.\\
-    \vspace{1em}
-    Continued...
-
-\end{frame}
-
-\begin{frame}[t]
-    \frametitle{2. Perpetuities and Coupon Bonds}
-    \framesubtitle{Value of Perpetuity, Continued}
-
-    ...Contiued.\\
-    \vspace{1em}
-    With the expression for $d$ and the adjustment to $i=1$ start, we can now use the same proof as the 
-    previous slide:
-    \footnotesize
-    \begin{align*}
-    PV(perpetuity) &= c \sum_{i=1}^{\infty} d^i\\
-                    &= c \left(\sum_{i=0}^{\infty} d^i - 1\right)\\
-                      &= c \left(\frac{1}{1-d} - 1\right) = c\frac{d}{(1-d)}\\
-                      &= c \frac{(\frac{1}{1+r})}{(1-\frac{1}{1+r})}\\
-                      &= \frac{c}{r}
-    \end{align*}
-
-\end{frame}
-
-\begin{frame}[t]
-    \frametitle{2. Perpetuities and Coupon Bonds}
-    \framesubtitle{Value of Finite Coupon Stream}
-
-    A similar approach gives the following formula for a finite geometric series
-    (as before, write out all the terms to $(N-1)$, then multiply by $r$, then subtract and see what cancels.):
-    $$\sum_{i=1}^{N} d^i = \frac{1-d^N}{1-d}$$
-
-    We can use this finite geometric series formula to define a pricing formula for a bond that pays coupon
-     $C$ for $N$ periods.
-
-    $$PV(\text{coupons}) = \frac{C}{(1+r)} + \frac{C}{(1+r)^2} + \frac{C}{(1+r)^3} + \ldots + \frac{C}{(1+r)^N}$$
-
-\end{frame}
-
-\begin{frame}[t]
-    \frametitle{2. Perpetuities and Coupon Bonds}
-    \framesubtitle{Bond Valuation Formula}
-
-    Again, substitute $d=\frac{1}{1+r}$ and the present value of the coupons 
-    \begin{align*}
-        PV(\text{coupons}) &= C \cdot \frac{d(1-d^N)}{1-d}\\
-                            &= C \cdot \frac{\frac{1}{1+r}(1-\frac{1}{(1+r)^N})}{1-\frac{1}{1+r}}\\
-                            &= C \cdot \frac{1-\frac{1}{(1+r)^N}}{r}
-    \end{align*}
-
-    \textbf{Complete Bond Price:} Coupons plus principal repayment
-    $$P = PV(\text{coupons}) + PV(\text{principal})$$
-    $$P = C \cdot \frac{1-\frac{1}{(1+r)^N}}{r} + \frac{F}{(1+r)^N}$$
-    \vspace{1em}
-
-    \end{frame}
-
-\begin{frame}[t]
-    \frametitle{2. Perpetuities and Coupon Bonds}
-    \framesubtitle{Bond Valuation Formula}
-
-     \textbf{Standard Form of Bond Price Equation:}
-    $$P = C \cdot \frac{1-(1+r)^{-N}}{r} + F(1+r)^{-N}$$
-    \vspace{1em}
-
-    This was derived using Geometric Series, along with a clever definitions of 
-    $d$ to make it look like a geometric series.\\
-    \vspace{1em}
-    Note that if the coupon rate is equal to the yield (i.e. $C = cFV$ and $c=r$)
-    then $P=FV$.
-
-\end{frame}
 
 \begin{frame}[t]
     \frametitle{3. Default Risk and Corporate Bonds}
@@ -653,43 +540,11 @@
     \begin{enumerate}
         \item Two bonds have identical times to maturity and coupon rates.   One is 
         callable at 105, the other at 110.   Which has the higher yield to maturity?  Why?
-        \item Consider a bond with a 10\% coupon and a yield to maturity of 8\%.   If the 
-        bond's yield to remains constant, then in one year will the bond price be higher, 
-        lower, or unchanged?   Why?
-        \item Consider a bond paying a coupon rate of 10\% per year semiannually when the 
-        market interest rate is only 4\% per half-year.   The bond has three years until 
-        maturity.   (a) Find the bond's price today, (b) find the bond's price six 
-        months from now (assuming now change in market interest rate), (b) What is the total 
-        (6-month) return on the bond?
+
     \end{enumerate}
 
 \end{practiceframe}
 
-\begin{practiceframe}[t]
-    \frametitle{6. Practice}
-    \framesubtitle{}
-
-    \begin{enumerate}[4]
-        \item Fill in the table below for the following zero-coupon bonds, all of 
-        which have par values of \$1,000
-        \begin{table}
-                \begin{tblr}{
-                    colspec = {lcc},
-                    hlines,
-                    vlines
-                }
-                Price & Maturity & Yield to Maturity \\
-                \$400 & 20 & -\\
-                \$500 & 20 & -\\
-                \$500 & 10 & - \\
-                - & 10 & 10\% \\
-                - & 10 & 8\%\\
-                \$400 & - & 8\%\\
-            \end{tblr}
-        \end{table}
-    \end{enumerate}
-
-\end{practiceframe}
 
 
 \end{document}
