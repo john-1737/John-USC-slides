@@ -1,6 +1,6 @@
 \documentclass{beamer}
 
-\newcommand{\week}{Week 10-b}
+\newcommand{\week}{Bonds - 3}
 
 \title{Fixed Income, continued}
 \subtitle{Reference: Bodie et al, Ch 16}
@@ -49,6 +49,7 @@
 
 \begin{foundframe}[t]
     \frametitle{1. Calculus}
+    \section{Calculus}
     \framesubtitle{}
 
     The first derivative of a function is equal to the slope of the 
@@ -119,21 +120,34 @@
 
 \begin{frame}[t]
     \frametitle{2. Duration}
+    \section{Duration}
     \framesubtitle{Definitions}
 
     The \textbf{duration} of a bond is the approximate percentage 
-    change in the bond price for a 100 basis point change in the 
-    yield to maturity.\\
+    increase (or decrease) in the bond price for a 100 basis point decrease (or increase) in the bond's yield to maturity.\\
     \vspace{1em}
 
     \begin{itemize}
-        \item \textit{Intuition:} Duration is the first derivative (slope) of the bond price-yield curve.
-        \item \textit{Convention:} Duration is positive for most bonds (even though the slope of change in the bond price is negative) and duration is referred to as 'years' (more on this later).
+        \item \textit{Intuition:} Duration is the slope (first derivative) of the bond price-yield curve. 
+        \item \textit By convention, duration is positive for most bonds (even though the slope of change in the bond price is negative), so multiply the first derivative by $-1$
+        \item Also by convention, duration is referred to as 'years' (more on this later).
         \item \textit{Example:} For a bond with 20 years of duration, 
         the price will increase by 20\% if yields fall by 100 basis points.
     \end{itemize}
 
 \end{frame}
+
+\begin{practiceframe}
+    \frametitle{Duration}
+    \subsection{Practice}
+    \framesubtitle{Practice}
+
+    \begin{enumerate}
+        \item A 9-year bond paying coupons annually has a yield of 10\% and a duration of 7.19 years.  If the market yield changes by 50 basis points, what is the approximate percentage change in the bond's price.
+        \item A 20-year bond has a duration of 15.  If  the bond's price declines by 35\%, what is the approximate change in the bond's yield?
+    \end{enumerate}
+
+\end{practiceframe}
 
 \begin{frame}[t]
     \frametitle{2. Duration}
@@ -156,19 +170,19 @@
 
 \begin{frame}[t]
     \frametitle{2. Duration}
-    \framesubtitle{First Derivative, continued}
+    \framesubtitle{Effective Duration}
 
-    In practice, bond duration is often estimated by 'shocking' the bond price equation with a 
+    The \textbf{effective duration} is often estimated by 'shocking' the bond price equation with a 
     small change in the yield, and then calculating the slope of the bond price-yield 
     relationship in the normal way.\\
     \vspace{1em}
 
     \textbf{Example for Bond Pricing:}
+    Let $P(y)$ = bond price as function of yield $y$. To estimate effective duration at yield $y = 5\%$:
     \begin{itemize}
-        \item Let $P(y)$ = bond price as function of yield $y$
-        \item To estimate duration at yield $y = 5\%$:
-        \item Calculate $P(5.01\%) - P(4.99\%)$ and divide by $0.02\%$
-        \item This gives approximate percentage price change per basis point
+        \item Calculate $P(5.01\%) - P(4.99\%)$ and divide by $P(5\%)$
+        \item Multiply by $-1$
+        \item This gives approximate percentage price change per 2 basis points.  \item Divide by 0.02 (or multiply by 50) to get the percentage price change per 100 basis points.
     \end{itemize}
 
 \end{frame}
@@ -182,8 +196,12 @@
     Where $P(y)$ is the bond price given a yield $y$ and $P'(y)$ is the first derivative of the 
     bond price with respect to the yield.\\
     \vspace{1em}
-    Note that, by convention, duration is expressed as a percent change (divide by $P(y)$),
-    and that duration is positive (multiply by $-1$).
+    Notes:
+    \begin{itemize}
+    \item The duration is the slope of the price-yield relationship, hence the first derivative in the numerator
+    \item By convention, duration is expressed as a percent change (divide by $P(y)$)
+    \item Duration is positive, even though the slope of the price-yield relationships is negative (multiply by $-1$).
+    \end{itemize}
 
 \end{frame}
 
@@ -219,6 +237,8 @@
     \begin{quotation}
         Let us use the word "duration" to signify the essence of the time element in a loan.
     \end{quotation}
+    \vspace{1em}
+    
     The weights applied to each cash flow are what he meant by the "essence".\\
     \vspace{1em}
     Due to the initial insights of Maucaly regarding the "essense" of the time element, now the convention 
@@ -265,6 +285,18 @@
 
 \end{frame}
 
+\begin{practiceframe}
+    \frametitle{Duration}
+    \subsection{Practice}
+    \framesubtitle{Practice}
+
+    \begin{enumerate}
+        \item How can a perpetuity, which was an infinite maturity, have a duration as short as 10 or 20 years (hint: take a derivative to get the modified duration)
+        \item What are the modified and Macaulay durations of a 30 year zero-coupon bond with a yield of 5\%?  
+    \end{enumerate}
+
+\end{practiceframe}
+
 \begin{frame}[t]
     \frametitle{2. Duration}
     \framesubtitle{Rules}
@@ -278,13 +310,36 @@
         \item The Modified Duration of a perpetuity is equal to $\frac{1}{y}$, and the Macaulay Duration is $\frac{1+y}{y}$
         \item Holding maturity constant, duration is lower when the coupon rate is higher.
         \item Holding the coupon rate constant, duration generally increases with its time to maturity.
-        \item Holding other factors constant, duration higher when yield to maturity is lower
+        \item Holding other factors constant, duration is higher when yield to maturity is lower
     \end{enumerate}
 
 \end{frame}
 
+\begin{practiceframe}
+    \frametitle{Duration}
+    \subsection{Practice}
+    \framesubtitle{Practice}
+
+    \begin{enumerate}
+        \item You predict that interest rates are about to fall.  Which bond will give you the highest capital gain?
+        \begin{enumerate}[a. ]
+            \item Low coupon, long maturity
+            \item High coupon, short maturity
+            \item High coupon, long maturity
+            \item Zero coupon, long maturity
+        \end{enumerate}
+        \item In the following pairs of bonds, which has the longer duration or effective duration?
+        \begin{enumerate}[a. ]
+            \item Bond A is a 6\% coupon bond, with 20-year time to maturity selling at par value.  Bond B is a 6\% coupon bond, with a 20-year time to maturity selling below par value.
+            \item Bond A is a 20-year non-callable coupon bond with a coupon rate of 6\%, selling at par.  Bond B is a 20-year callable bond with a coupon rate of 7\%, also selling at par.
+        \end{enumerate}
+    \end{enumerate}
+
+\end{practiceframe}
+
 \begin{frame}[t]
     \frametitle{3. Bond Convexity}
+    \section{Convexity}
     \framesubtitle{Definitions}
 
     The \textbf{convexity} of a bond measures the curvature of the bond price-yield relationship.\\
@@ -358,6 +413,7 @@
 
 \begin{practiceframe}[t]
     \frametitle{4. Two Applications}
+    \section{Two Applications}
     \framesubtitle{Hedging a Bond Portfolio}
 
     You start with a portfolio of \$1,000,000 in on-the-run 10 year US Treasury bonds 
