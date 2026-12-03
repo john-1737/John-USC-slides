@@ -1,0 +1,724 @@
+\documentclass{beamer}
+
+\newcommand{\week}{Bonds - 2}
+
+\title{Fixed Income, continued}
+\subtitle{Reference: Bodie et al, Ch 14}
+\author{Econ 457}
+\date{\week}
+
+% Reference the shared preamble
+\input{preamble}
+
+% Set the footer -- change 
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \vspace{2ex}
+  \hbox{%
+    % Left box: Econ 457
+    \begin{beamercolorbox}[wd=.4\paperwidth,ht=2.5ex,dp=1ex,left]{author in head/foot}%
+      \hspace{1em}Econ 457
+    \end{beamercolorbox}%
+    % Middle box: Week
+    \begin{beamercolorbox}[wd=.2\paperwidth,ht=2.5ex,dp=1ex,center]{date in head/foot}%
+      \centering\week
+    \end{beamercolorbox}%
+    % Right box: Slide numbers
+    \begin{beamercolorbox}[wd=.4\paperwidth,ht=2.5ex,dp=1ex,center]{date in head/foot}%
+      \hfill\insertframenumber{} 
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}
+    \frametitle{Outline}
+
+
+    \vspace{1em}
+    
+    \begin{enumerate}
+        \item Current Yield; Realized Compound Return
+        \item Default Risk and Corporate Bonds
+        \item Prepayment Risk and Callable Bonds
+        \item TIPS and Inflation
+    \end{enumerate}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Current Yield; Realized Compound Return}
+    \section{Current Yield; Realized Compound Return}
+    \framesubtitle{Review}
+
+    The bond pricing formula is:
+     $$
+    \text{Bond Price} = \sum_{t=1}^{N} \frac{C}{(1 + y)^t} + \frac{\text{Par}}{(1 + y)^N}
+    $$
+
+    The bond coupons ($C$) and par value ($FV$) are determined at the time the bond 
+    is issued and generally do not change (TIPS are the exception, see last section of this 
+    lecture.)\\
+    \vspace{1em}
+    The bond price and the yield ($y$) are set by the market.   These can and will change frequently due to changes in investor preferences and expectations.   
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Current Yield; Realized Compound Return}
+    \framesubtitle{Current Yield}
+
+    \begin{itemize}
+        \item The \textbf{yield to maturity} is the single interest rate that 
+        makes the present value of a bond's payments equal to its price.   
+        \item The \textbf{current yield} is the annual coupon payment divided by the bond 
+        price.   
+        $$\text{Current Yield} = \frac{C}{P}$$
+        As with yield to maturity, this is an indicator of \textit{expected} return of the bond, but it ignores capital gains or losses
+        \item The current yield is not equal to yield to maturity.   They are two different concepts.  If somebody says "yield" they are most likely referring to yield to maturity.
+    \end{itemize}
+
+    \blfootnote{Other yield definitions include: yield to call, yield to worst, }
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Current Yield; Realized Compound Return}
+    \framesubtitle{Current Yield}
+
+    \begin{itemize}
+        \item The yield to maturity is the \textit{expected} rate of return that will be earned on the bond if it is bought now and held to maturity, assuming all coupons are reinvested and earn the yield to maturiy.
+        \item The \textbf{realized compound return} for a bond incorporates reinvestment of coupon 
+        payments.   It will equal the yield to maturity only in the case that 
+        coupon payments are reinvested at the same yield to maturity.   If the reinvestment rate 
+        changes through the life of the bond (likely) it may not equal the yield.
+        \item The \textbf{holding period return} for a bond is defined in the normal way: 
+        income return plus capital gain return.   Note that for any given year over the life of the bond, the holding period return may be very different than the yield, due to price changes.
+    \end{itemize}
+        
+\end{frame}
+
+\begin{practiceframe}[t]
+    \frametitle{1. Realized Compound Return}
+    \framesubtitle{Practice}
+
+    Consider a 2-year bond issued at par that has a 10\% annual coupon.  
+    \vspace{-1em}
+        \begin{enumerate}[a. ]
+            \item Verify that if the first coupon is reinvested at a 10\% rate, then 
+            the annualized rate of return on the bond is equal to 10\%.
+            \item Remember that if the coupon rate is equal to the yield, the price is 
+            equal to the par value.
+            \item Now, imagine that at the end of year 1, market rates drop to 5\%.  
+            \vspace{-1em}
+            \begin{enumerate}[ i. ]
+                \item What is the realized compound return on this bond if the first coupon 
+                is reinvested at a 5\% interest rate?
+                \item What is the price of the bond at the end of year 1 if the yield falls to 5\%? 
+                \item What is the holding period return on the bond in the first year?   In the 
+                second year?
+            \end{enumerate}
+        \end{enumerate}
+
+    \blfootnote{This practice problem requires a financial calculator or Excel.   The midterm will not require these types of calculations, although the concept may be tested.}
+
+\end{practiceframe}
+
+\begin{frame}[t]
+    \frametitle{1. Current Yield; Realized Compound Return}
+    \framesubtitle{Example}
+
+    \centering
+    \includegraphics[width=\textwidth]{figures/ch14_2_xls.png}
+
+\end{frame}
+
+
+
+\begin{frame}[t]
+    \frametitle{2. Default Risk and Corporate Bonds}
+    \section{Default Risk and Corporate Bonds}
+    \framesubtitle{Security}
+
+    In a bankruptcy proceeding corporate bondholders are paid before equity holders.\\
+    \vspace{1em}
+    \textbf{Security Hierarchy:}
+    \begin{enumerate}
+        \item \textit{Senior Secured Debt} - backed by specific collateral
+        \item \textit{Senior Unsecured Debt} - general claim on assets
+        \item \textit{Subordinated Debt} - paid after senior debt
+        \item \textit{Preferred Stock} - hybrid security
+        \item \textit{Common Stock} - residual claim
+    \end{enumerate}
+    \vspace{1em}
+
+\end{frame}
+
+
+\begin{frame}[t]
+    \frametitle{2. Default Risk and Corporate Bonds}
+    \framesubtitle{Credit Rating Agencies}
+
+    \begin{itemize}
+        \item Credit rating agencies assess the \textbf{creditworthiness} of
+        corporations, governments, and other borrowers.
+
+        \item The three major U.S. rating agencies are:
+        \begin{itemize}
+            \item \textbf{Moody's}
+            \item \textbf{S\&P Global Ratings}
+            \item \textbf{Fitch Ratings}
+        \end{itemize}
+
+        \item Ratings summarize the agency's assessment of the likelihood
+        that a borrower will meet its debt obligations.
+
+        \item Ratings range from \textbf{investment grade} to
+        \textbf{speculative grade} (``junk'').
+
+        \item Lower-rated bonds generally must offer \textbf{higher yields}
+        to compensate investors for greater perceived credit risk.
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{2. Default Risk and Corporate Bonds}
+    \framesubtitle{Credit Ratings}
+
+    \vspace{-2em}
+    \begin{center}
+    \end{center}
+    \begin{tblr}{
+      colspec = { Q[l,wd=3cm, font=\footnotesize] |Q[c,wd=3cm, font=\footnotesize] | Q[c,wd=4cm, font=\footnotesize] }
+    }
+    Moody's & S\&P and Fitch & Examples \\
+    \midrule
+    \SetCell[c=3]{c}\textbf{ Investment Grade} \\
+    Aaa, Aa1, Aa2, Aa3 & AAA, AA+, AA & Microsoft, J\&J \\
+    A1, A2, A3 & A+, A, A- & JPM, UBS \\
+    Baa1, Baa2, Baa3 & BBB+, BBB & Boeing, Occidental Petroleum \\
+    \SetCell[c=3]{c} \textbf{High Yield (also: Below Investment Grade or Junk)} \\
+    Ba1, Ba2, Ba3 & BB+, BB, BB- & Carnival Corporation \\
+    B1, B2, B3 & B+, B, B- & Caesars Entertainment \\
+    \bottomrule
+    \end{tblr}
+
+\end{frame}
+
+
+
+\begin{frame}[t]
+    \frametitle{2. Default Risk and Corporate Bonds}
+    \framesubtitle{Fallen Angels and Rising Stars}
+
+    \begin{itemize}
+        \item Bond yields tend to increase when a company's ratings are downgraded.   A company that is downgraded from investment grade to high yield is known as a "fallen angel".  
+        \item Conversely, bond yields tend to fall when a company's ratings are upgraded.  A company that is upgraded from high yield to investment grade is known as a "rising star."
+    \end{itemize}
+    \vspace{1em}
+
+    \textbf{Example}: Occidental Petroleum was initially an investment grade company (rated A in 2017), it was then downgraded to high yield (BB) in 2020, and was subsequently upgraded back to investment grade (BBB-) in 2023.
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{2. Default Risk and Corporate Bonds}
+    \framesubtitle{Occidental Petroleum, 4.625\% of 2045}
+
+    \centering
+    \includegraphics[width=0.8\textwidth]{Econ357/figures/02_mkts_5_oxy.png}
+    % https://www.tradingview.com/chart/?symbol=SWB%3AOPCC
+
+\end{frame}
+
+
+\begin{frame}[t]
+    \frametitle{2. Default Risk and Corporate Bonds}
+    \framesubtitle{Default Risk -- Example}
+
+    \textbf{Example 2}: Consider a 10-year corporate bond with a \$1,000 par
+    value and a 9\% annual coupon rate. The bond pays one coupon per year.
+    Suppose investors require a 12\% return on the bond's expected cash flows.
+
+    If all payments were certain, the bond's price would be
+
+    \[
+    P_{\text{no default}}
+    =
+    \frac{90}{0.12}\left[
+    1-\frac{1}{(1.12)^{10}}
+    \right]
+    +
+    \frac{1000}{(1.12)^{10}}
+    =
+    \$830.49.
+    \]
+    Continued...
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{2. Default Risk and Corporate Bonds}
+    \framesubtitle{Default Risk -- Example}
+
+    What if there is a 20\% probability that
+    the \$1,000 principal payment will not be made?
+
+    \begin{itemize}
+        \item The expected principal payment is
+        \[
+        \mathbb{E}[FV]
+        =
+        0.80(1000)+0.20(0)
+        =
+        \$800.
+        \]
+
+        \item The bond's price is therefore
+        \[
+        P
+        =
+        \frac{90}{0.12}\left[
+        1-\frac{1}{(1.12)^{10}}
+        \right]
+        +
+        \frac{800}{(1.12)^{10}}
+        =
+        \$766.10.
+        \]
+
+        \item Equivalently,
+        \[
+        P
+        =
+        \$830.49-
+        \frac{0.20(1000)}{(1.12)^{10}}
+        =
+        \$766.10.
+        \]
+
+        \item The bond's yield to maturity is now approximately
+        \[
+        \boxed{13.38\%}.
+        \]
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{2. Default Risk and Corporate Bonds}
+    \framesubtitle{Default Risk -- Example Continued}
+
+    Now suppose there is a 20\% probability of complete default, in which
+    neither the coupons nor the principal will be paid. Assume zero recovery.
+
+    \begin{itemize}
+        \item Every promised payment has an expected value equal to 80\% of
+        its contractual amount.
+
+        \item The bond's price is therefore
+        \[
+        P
+        =
+        0.80(\$830.49)
+        =
+        \$664.39.
+        \]
+
+        \item Using the contractual payments to calculate the promised yield,
+        the bond's yield to maturity is approximately
+        \[
+        \boxed{15.92\%}.
+        \]
+    \end{itemize}
+
+    \vspace{1em}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{2. Default Risk and Corporate Bonds}
+    \framesubtitle{Default Risk -- Example Continued}
+
+    Observations:
+    \begin{itemize}
+    \item Default risk reduces the expected value of the bond's payments. 
+    \item This lowers the bond's price and raises its yield to maturity.
+    \item The higher promised yield to maturity compensates for the possibility that some promised payments will not be received.
+    \end{itemize}
+
+\end{frame}
+
+
+\begin{frame}[t]
+    \frametitle{2. Default Risk and Corporate Bonds}
+    \framesubtitle{Default Premium}
+
+    A bond's \textbf{default premium} is defined as the difference between the bond yield and the yield on a similar maturity US Treasury bond.
+
+    $$\text{Default Premium} = \text{Bond Yield} - \text{US Treasury Yield}$$
+
+    \begin{itemize}
+        \item This is also commonly referred to as the \textbf{spread}
+        \item Be careful to only compare bonds with similar maturities
+        \item The default premium is not equal to the default risk. 
+        \item Spreads may aslo reflect differences in liquidity.  Corporate bonds are typically less liquid than US Treasuries (i.e. harder to sell when you need to), and investors may require a discount (lower price, higher yield) to be compensated for lower liquidity.
+    \end{itemize}
+
+\end{frame}
+
+
+
+\begin{frame}[t]
+\frametitle{2. Default Risk and Corporate Bonds}
+\framesubtitle{Option Adjusted Spread}
+
+    Spreads on corporate bonds could also be due to embedded options.
+    Some corporate bonds have embedded call options.  The issuer can repay before the maturity date.
+    This option is valuable to the bond issuer, and therefore requires a lower price (higher yield) for the bond purchaser.   
+
+    \vspace{1em}
+    \textbf{Option Adjusted Spread (OAS):}
+    \begin{itemize}
+        \item Removes the value of embedded options from the spread
+        \item Shows the "pure" credit and liquidity risk premium
+        \item Calculated using interest rate trees and Monte Carlo simulation
+        \item Formula: Nominal Spread - Option Cost = OAS
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{2. Default Risk and Corporate Bonds}
+    \framesubtitle{Spreads}
+
+    \centering
+    \includegraphics[width=\textwidth]{figures/ch14_2_hy.png}
+    
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{2. Default Risk and Corporate Bonds}
+    \framesubtitle{Spreads}
+
+    \includegraphics[width=\textwidth]{figures/ch14_2_hyspreads.png}
+
+\end{frame}
+
+\begin{practiceframe}
+    \frametitle{2. Default Risk and Corporate Bonds}
+    \framesubtitle{Practice}
+
+    \begin{enumerate}
+        \item A 10-year corporate bond has a yield to maturity of 7.5\%, while a
+    10-year Treasury bond has a yield of 4.5\%. What is the corporate bond's spread?
+    \item Suppose Treasury yields remain unchanged, but investors become more
+    concerned about a corporation's ability to repay its debt. What will most
+    likely happen to the corporation's outstanding bonds prices and spreads?
+
+    \item Which statement about the default premium on a corporate bond is
+    most accurate?
+
+    \begin{enumerate}[a. ]
+        \item It guarantees that investors in the corporate bond will earn
+        more than investors in Treasury bonds.
+        \item It compensates investors for the possibility that the issuer
+        will fail to make all promised payments.
+        \item It is equal to the bond's coupon rate minus the Treasury yield.
+        \item It eliminates the corporate bond's default risk.
+    \end{enumerate}
+    \end{enumerate}
+
+    
+\end{practiceframe}
+
+\begin{frame}[t]
+    \frametitle{3. Prepayment Risk and Callable Bonds}
+    \framesubtitle{Conforming Mortgages}
+
+    In the United States the standard mortgage has the following characteristics:
+    \begin{itemize}
+        \item 30-year term
+        \item 20\% downpayment, 80\% loan-to-value ratio (LTV)
+        \item Fixed-rate, self-amortizing (i.e. fixed monthly payments, no balloon payment at maturity)
+        \item Ability to refinance (prepay at par) anytime
+    \end{itemize}
+    Mortgages that meet these characteristics are referred to as 'conforming' mortgages. 
+    Conforming mortgages can be purchased by the GSEs (Fannie Mae and Freddie Mac).
+
+\end{frame}
+
+
+\begin{frame}[t]
+    \frametitle{3. Prepayment Risk and Callable Bonds}
+    \section{Prepayment Risk and Callable Bonds}
+    \framesubtitle{Mortgage Debt Outstanding}
+
+    The median home price in the United States \$419,000 at the end of 2024.
+    The average sales price of new homes was \$500,000 in June 2025.   
+
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/ch14_2_mtddebt.png}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Prepayment Risk and Callable Bonds}
+    \framesubtitle{Mortgage Payments}
+
+    Fixed-rate mortgages repay principal each month, instead of requiring a balloon payment at the end of the loan.\\
+
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/ch14_2_mtg_payments.png}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Prepayment Risk and Callable Bonds}
+    \framesubtitle{Mortgage Leverage}
+
+    \begin{columns}
+        \begin{column}{0.4\textwidth}
+            The typical mortgage requires a 20\% downpayment.
+            The remaining 80\% of the cost of the house is borrowed.\\
+            \vspace{1em}
+            The leverage ratio is 5:1 (total cost / amount of equity).
+        \end{column}
+        \begin{column}{0.6\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{figures/ch6_2_mtg.png}
+        \end{column}
+    \end{columns}
+
+\end{frame}
+
+\begin{frame}
+    \frametitle{3. Prepayment Risk and Callable Bonds}
+    \framesubtitle{Mortgage Leverage}
+
+    Example: 
+    \begin{itemize}
+        \item You buy a house for \$1,000,000.   
+        \item You make a 20\% downpayment (\$200,000)
+        \item You finance the remainding \$800,000 with a 7\% mortgage.
+    \end{itemize}
+
+    \begin{table}
+        \caption{Example Home Ownership Returns}
+        \begin{tabular}{lccc}
+        \toprule
+        Scenario & Price Change & Interest Cost & Return on Equity \\
+        \midrule
+        HPI +10\% & \$100,000 & \$56,000 & 22.0\% \\
+        HPI +20\% & \$200,000 & \$56,000 & 72.0\% \\
+        HPI -10\% & -\$100,000 & \$56,000 & -78.0\% \\
+        \bottomrule
+    \end{tabular}
+    \end{table}
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Prepayment Risk and Callable Bonds}
+    \framesubtitle{Mortgage - Refinancing and Prepayments}
+
+    \begin{itemize}
+    \item Mortgages can be prepaid at any time.  
+    \item If you move, then you repay your mortgage; the loan doesn't move with you.
+    \item Mortgages can also be prepaid if the homeowner "refinances" their loan.  When a mortgage is refinanced, the old lender is repaid and there is a new, replacement loan from a new lender.   Importantly, they repay the old lender at the par value of the mortgage, rather than at the current market value.\\
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{3. Prepayment Risk and Callable Bonds}
+    \framesubtitle{Mortgage - Refinancing and Prepayments}
+
+    \textbf{Refinancing}
+    \begin{itemize}
+    \item Refinancing is \textit{advantageous} for the homeowner: they get a lower interest rate
+    \item Refinancing is equally \textit{disadvantageous} for the lender.   They are losing an asset that was paying a high interest rate, 
+    which they are unable to replace because market rates are now lower.
+    \item They are receiving par for a loan that would be worth more than par if there was no prepayment option.
+    \item This is known as \textbf{prepayment risk} for the lender.
+    \end{itemize}
+    
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Prepayment Risk and Callable Bonds}
+    \framesubtitle{Mortgage - Refinancing and Prepayments}
+
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/ch14_2_mtg_prepayment.png}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Prepayment Risk and Callable Bonds}
+    \framesubtitle{Mortgage and callable bonds}
+
+    \begin{itemize}
+        \item The possibility of refinancing is disadvantageous to the lender.   Accordingly, the lender will pay a lower price for the a mortgage, relative to a bond with no prepayment option.  
+        \begin{itemize}
+            \item Government guaranteed mortgages have higher yields than US Treasury bonds, even though both bonds are backed by the full faith and credit of the US government
+        \end{itemize} 
+        \item The option to prepay a mortgage is similar to a \textbf{call option}. 
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Prepayment Risk and Callable Bonds}
+    \framesubtitle{Callable bonds}
+
+    \begin{itemize}
+    \item A call option is the option to purchase a security at a specified price.
+        \item Some corporate bonds also have embedded call options. 
+    \item These call options give the issuer the right to purchase the bond from the lender at a specified price.   Usually the call price is somewhat above par (say \$1,050)
+    \item Note that this option will be exercised only in the case that the market bond price rises \textit{above} the call price.
+        \item This option is valuable to the issuer.  They are buying a bond at a lower price than the market price.  It is equally disadvantageous for the lender.  Accordingly, callable bonds will typically have lower prices and higher yields than noncallable bonds.
+    \end{itemize}
+
+\end{frame}
+
+\begin{practiceframe}[t]
+    \frametitle{3. Prepayment Risk and Callable Bonds}
+    \framesubtitle{}
+
+    \begin{enumerate}
+        \item Two bonds have identical times to maturity and coupon rates.   One is callable at 105, the other at 110.   Which has the higher yield to maturity?  Why?
+
+    \end{enumerate}
+
+\end{practiceframe}
+
+\begin{practiceframe}[t]
+    \frametitle{3. Callable Bonds}
+    \framesubtitle{Callable bonds}
+
+    FinCorp issued two bonds with 20-year maturities.  Both bonds are callable at \$1,050.  The first bond was issued at a deep discount with a coupon rate of 4\% and a price of \$580 to yield 8.4\%.  The second bond was issued at par value with a coupon rate of 8.75\%.
+    \begin{enumerate}[a. ]
+    \item What is the yield to maturity of the second bond?  Why is it higher than the yield of the discount bond?
+    \item If you expect rates to fall substantially in the next two years, which bond has the higher expected rate of return?
+    \item In what sense does the discount bond offer 'call protection.'
+    \end{enumerate}
+
+\end{practiceframe}
+
+\begin{frame}[t]
+    \frametitle{4. TIPS and Inflation}
+    \section{TIPS and Inflation}
+    \framesubtitle{Treasury Inflation-Protected Securities (TIPS)}
+
+    \textbf{Definition:} TIPS are U.S. Treasury bonds that adjust both principal and interest payments for inflation
+    \vspace{1em}
+
+    \textbf{Key Features:}
+    \begin{itemize}
+        \item \textbf{Principal Adjustment:} Par value increases with Consumer Price Index (CPI)
+        \item \textbf{Fixed Real Rate:} Coupon rate is fixed, but applied to adjusted par value
+        \item \textbf{Inflation Protection:} At maturity, receive greater of original or adjusted par value
+        \item \textbf{Maturities:} Available in 5, 10, and 30-year terms
+    \end{itemize}
+    \vspace{1em}
+
+\end{frame}
+
+\begin{practiceframe}[t]
+    \frametitle{4. TIPS and Inflation}
+    \framesubtitle{Treasury Inflation-Protected Securities (TIPS)}
+
+    Consider a 3-year TIPS with \$1,000 par value and 2\% coupon.   What are the cash flows for this TIPS, assuming
+    \begin{enumerate}
+    \item  Year 1: CPI increases by 2\%
+    \item  Year 2: CPI increases by 5\%
+    \item  Year 3: CPI increases by 1\%
+    \end{enumerate}
+ 
+  
+\end{practiceframe}
+
+\begin{frame}[t]
+    \frametitle{4. TIPS and Inflation}
+    \framesubtitle{TIPS - Yields}
+
+    TIPS yields are calculated the same as US Treasury yields:
+    \[
+    \text{Price}_{TIPS} = \frac{C}{y}\left(1 - \frac{1}{(1+y)^T}\right) + \frac{\text{Par}}{(1+y)^T}
+    \]
+    Where $\text{Par}=1,000$ and $C=\text{coupon rate} \times \text{Par}$
+
+    \begin{itemize}
+        \item TIPS prices will generally be \textit{higher} than US Treasury prices with the same coupon rate
+        \item TIPS investors expect the par value to increase
+        \item The yield on TIPS is the \textbf{real yield}
+    \end{itemize}
+    
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{4. TIPS and Inflation}
+    \framesubtitle{TIPS - Real Yields}
+
+    Intuition for TIPS yields:\\
+    \begin{itemize}
+    \item The return on TIPS will be comprised of the interest payments, 
+    the par value at maturity, AND the expected increases in interest payments and par value due to expected increases in CPI. 
+    \item When we calculated the yield on TIPS we assumed no increase in principal.   Therefore, we referred to this yield as the 'real yield'.   
+    \item If the realized increase in principal is equal to the breakeven inflation rate, 
+    then the return on TIPS will be exactly equal to the return on nominal Treasury bonds.   
+    \item If the increase in principal is above (below) the breakeven inflation rate, 
+    then TIPS will outperform (underperfom) nominal Treasury bonds.
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{4. TIPS and Inflation}
+    \framesubtitle{TIPS - Breakeven inflation rate}
+
+    \vspace{-2em}
+    $$\text{Breakeven Inflation} = \text{Nominal Treasury Yield} - \text{TIPS Real Yield}$$
+
+    \textbf{Interpretation:}
+    \begin{itemize}
+        \item Market's expectation of average inflation over the bond's life
+        \item If actual inflation is greater than breakeven: TIPS outperform nominal bonds
+        \item If actual inflation is less than breakeven: Nominal bonds outperform TIPS
+        \item Indifference point between TIPS and nominal Treasury investing
+    \end{itemize}
+
+    \textbf{Example:} 10-year Treasury yield: 4.5\%, 10-year TIPS yield: 2.0\%, 
+    Breakeven inflation: 4.5\% - 2.0\% = 2.5\%
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{4. TIPS and Inflation}
+    \framesubtitle{TIPS - Yields over time}
+
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/ch14_2_tips_1.png}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{4. TIPS and Inflation}
+    \framesubtitle{TIPS - Breakevens over time}
+
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/ch14_2_tips_2.png}
+
+\end{frame}
+
+
+
+
+
+\end{document}

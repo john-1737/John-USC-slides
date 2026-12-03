@@ -1,0 +1,541 @@
+\documentclass{beamer}
+
+\newcommand{\week}{Financial Markets 7 of 8}
+
+\title{Equities 2: P/E Ratio}
+\subtitle{Mishkin Chapter 7}
+\author{Econ 357}
+\date{\week}
+
+% Reference the shared preamble
+\input{preamble}
+
+% Set the footer -- change 
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \vspace{2ex}
+  \hbox{%
+    % Left box: Econ 457
+    \begin{beamercolorbox}[wd=.4\paperwidth,ht=2.5ex,dp=1ex,left]{author in head/foot}%
+      \hspace{1em}Econ 357
+    \end{beamercolorbox}%
+    % Middle box: Week
+    \begin{beamercolorbox}[wd=.2\paperwidth,ht=2.5ex,dp=1ex,center]{date in head/foot}%
+      \centering\week
+    \end{beamercolorbox}%
+    % Right box: Slide numbers
+    \begin{beamercolorbox}[wd=.4\paperwidth,ht=2.5ex,dp=1ex,center]{date in head/foot}%
+      \hfill\insertframenumber{} 
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}
+    \frametitle{Outline for Financial Markets}
+        \begin{enumerate}
+            \item Financial Market Returns
+            \item Bonds 1: Discounting, Prices and Yields
+            \item Bonds 2: Nominal v. Real Yields, Supply and Demand
+            \item Bonds 3: Market for Money
+            \item Bonds 4: Risk and Term Structure
+            \item Equities 1: Dividend Discount Model
+            \item \fbox{Equities 2: P/E Ratio}
+            \item Equities 3: Theories of Stock Pricing
+            
+        \end{enumerate}
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{Outline for Today's Lecture}
+    \begin{enumerate}
+        \item Review: Stocks and Monetary Policy
+        \item Income Statement
+        \item P/E Ratio
+        \item Growth and the P/E Ratio
+        \item Uses of P/E Ratios:
+        \begin{itemize}
+            \item Compare Prices Across Similar Companies
+            \item Prices for IPOs / acquisitions
+        \end{itemize}
+        \item Is the stock market expensive?
+    \end{enumerate}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Review: Stocks and Monetary Policy}
+    \section{Review: Stocks and Monetary Policy}
+
+    Gordon Growth Model:
+    $$V_0 = \frac{D_0(1+g)}{k-g} = \frac{D_1}{k-g}$$
+    Assumptions:
+    \begin{enumerate}
+        \item Dividends grow at a constant rate ($g$)
+        \item Growth isn't too large ($g<k$)
+    \end{enumerate}
+
+    \vspace{2em}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Review: Stocks and Monetary Policy}
+
+    Monetary Policy can affect stock prices in two ways:
+    \begin{enumerate}
+        \item The Fed can influence discount rates.   For example, when the Fed lowers interest rates, the return on bonds declines, and investors are likely to accept a lower required return on equity investments ($k$)
+        \item The Fed can influence growth expectations.  For example, by lowering interest rates the Fed can help to stimulate economic growth, thereby raising growth expectations ($g$)
+    \end{enumerate}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Review: Stocks and Monetary Policy}
+
+    Application: COVID in 2020
+    \vspace{1em}
+
+    First quarter:
+    \begin{itemize}
+        \item Perceived riskiness of stocks increased ($k$ increased)
+        \item Growth expectations declined ($g$ lower)
+        \item Stock values declined $\approx30\%$
+    \end{itemize}
+    \vspace{1em}
+  
+    Second Quarter:
+    \begin{itemize}
+        \item Fed lowered interest rates ($k$ lower)
+        \item Growth expectations recovered somewhat ($g$ higher)
+        \item Stock values quickly rebounded
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{2. The Income Statement}
+    \section{Income Statement}
+    \framesubtitle{}
+
+    The \textbf{income statement} summarizes a company's revenues,
+    expenses, and profits over a period of time.
+
+    \vspace{1em}
+
+    \begin{itemize}
+        \item \textbf{Revenue}: money earned from selling goods and services.
+
+        \item \textbf{Expenses}: costs incurred to generate revenue.
+
+        \item \textbf{Gross profit}: revenue minus the direct costs of
+        producing the goods or services sold.
+
+        \item \textbf{Operating income}: gross profit minus operating
+        expenses such as R\&D, sales, and administration.
+
+        \item \textbf{Net income}: profit remaining after operating expenses,
+        interest, taxes, and other non-operating items.
+
+        \item The income statement measures \textbf{flows over a period},
+        unlike the balance sheet, which is a snapshot at a point in time.
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{2. Income Statement}
+    \framesubtitle{Example: Apple Income Statement, Q2-FY26}
+
+    
+    
+    \begin{table}
+        \centering
+    \footnotesize
+    \begin{tabular}{lr}
+            \toprule
+            \textbf{Three Months Ended March 28, 2026} & \textbf{\$ billions} \\
+            \midrule
+            Net sales & 111.2 \\
+            Cost of sales & (56.4) \\
+            \midrule
+            \textbf{Gross profit} & \textbf{54.8} \\
+            Research \& development & (11.4) \\
+            Selling, general \& administrative & (7.5) \\
+            \midrule
+            \textbf{Operating income} & \textbf{35.9} \\
+            Other income/(expense) & (0.1) \\
+            \midrule
+            Income before taxes & 35.8 \\
+            Income tax expense & (6.3) \\
+            \midrule
+            \textbf{Net income} & \textbf{29.6} \\
+            Earnings per share (EPS) & 2.02 \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+
+    \vspace{0.5em}
+
+    \blfootnote{Source: Apple, Condensed Consolidated Statements of
+    Operations, quarter ended March 28, 2026.}
+    
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. P/E ratio}
+    \section{P/E Ratio}
+
+    Question: Consider a company that expects to earn \$100 billion in the coming year. Assume the company has no debt and pays all its earning to shareholders via dividends.
+    
+    \vspace{1em}
+    How much would you pay to own the entire company? Why?
+    \begin{enumerate}[(A)]
+        \item \$100 billion
+        \item More than \$100 billion
+        \item Less than \$100 billion
+        \item No idea
+    \end{enumerate}
+    \vspace{1em}
+    \blfootnote{Hint: think about the Gordon Growth Model}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. P/E ratio}
+
+    Answer: You would likely be willing to pay \textbf{more} than \$100 billion to own that company.
+
+    \vspace{1em}
+    Two reasons:
+    \begin{enumerate}
+        \item We generally expect companies to produce earnings for a long time,   You aren't just buying next year's earnings, but instead a whole stream of future earnings.
+        \item We generally expect companies to grow over time.   Earnings in the future have the potential to be much higher than next year's earnings.
+    \end{enumerate}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. P/E ratio}
+    \subtitle{Value of company with no growth}
+
+    To illustrate the first point, consider the case of a company with no expected growth ($g=0$).   Using the Gordon growth model, and assuming $D=E$ because all earnings are paid as dividends, we have:
+
+    $$V_0 = \frac{E(1+g)}{k-g} = \frac{E}{k}$$
+
+    \vspace{1em}
+    Typical values for $k$ are between 8\% and 15\%.   If we have $k=12.5\%$ then:
+    $$V_0 = \frac{E}{0.125} = 8E$$
+    For this example, the P/E ratio is 8.   (Also commonly referred to as the stock's multiple.)    
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. P/E ratio}
+    \framesubtitle{P/E Ratios of Some Large Companies}
+
+    % Requires: \usepackage{array}
+    \begin{table}[h]
+        \centering
+        \label{tab:placeholder_label}
+        \begin{tabular}{lccc}
+            \hline
+            \textbf{Company} & \textbf{\makecell{Earnings \\ (\$ bn)}} & \textbf{\makecell{Market Cap   \\ (\$ bn)}} & \textbf{P/E Ratio} \\
+            \hline
+            JPM    & \$53   & \$857   & 15 \\
+            J\&J   & \$27   & \$575   & 21 \\
+            Apple  & \$117  & \$4,020 & 34 \\
+            Nvidia & \$90   & \$4,580 & 46 \\
+            \hline
+        \end{tabular}
+        
+        \vspace{0.3em}
+    \end{table}
+
+\blfootnote{Notes: Data from Yahoo Finance, as of February 2026.  Earnings are earnings available to common stockholders over the trailing twelve month period.   Market capitalization is the number of outstanding common stock shares multiplied by the price of a common stock share.}
+    
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. P/E ratio}
+    \framesubtitle{}
+
+    Note companies with higher expected growth (i.e. Nvidia) have higher P/E ratios.   That should be intuitive, based on the Gordon Growth Model.
+    \vspace{1em}
+
+    In fact, with some clever rearranging (not shown), we could use the Gordon Growth Model to write the P/E Ratio as follows:
+    $$\frac{P}{E} = \frac{1}{k}\left(1 + \frac{PV(\text{growth opportunities})}{E/k}\right)$$
+    Where $\frac{PV(\text{growth opportunities})}{E/k}$ is the present discounted value of growth opportunities over the value of the firm in a no-growth scenario.
+    
+    \vspace{1em}
+    Clearly higher growth opportunities in the future will lead to a higher P/E ratio.
+
+\end{frame}
+
+
+\begin{frame}[t]
+    \frametitle{4. Growth and the P/E Ratio}
+    \section{Growth and the P/E Ratio}
+
+    \begin{itemize}
+        \item The price of stocks (and the P/E ratio) necessarily require forecasts for future growth.
+        \item Specifically, companies with high P/E ratios are generally expected to have high growth rates
+        \begin{itemize} 
+            \item Theoretically high P/E ratios could also be due to low discount rates, but usually growth rates are the more important driver.
+        \end{itemize}
+        \item As the next example shows, sometimes markets and investors get it right, sometimes they don't.
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{4. Growth and the P/E Ratio}
+
+    \textbf{Software and Chip (Semiconductor) PE Ratios in January 2025}
+        \begin{itemize}
+        \item At the beginning of 2025, software and semiconductor sectors both had very high forward PE ratios (above 50).
+        \item These high PE ratios corresponded with very high growth expectations (above 20\% for five years)
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{4. Growth and the P/E Ratio}
+
+    \centering
+    \includegraphics[width=0.9\textwidth]{Econ357/figures/02_mkts_7_damadoaran.png}
+
+    \blfootnote{Source: Aswath Damodaran's website, January 2025}
+
+\end{frame}
+
+% https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/pedata.html
+
+\begin{frame}[t]
+    \frametitle{4. Growth and the P/E Ratio}
+    \framesubtitle{NVDA}
+
+    \begin{itemize}
+        \item Nvidia (NVDA) had an extremely high PE in 2023.
+        \item NVDA earnings growth has been astounding since.  
+        \item NVDA price has continued to increase, although the PE ratio has come down.
+    \end{itemize}
+    \vspace{1em}
+
+    \centering
+    \includegraphics[width=0.8\textwidth]{Econ357/figures/02_mkts_7_nvda.png}
+
+    \blfootnote{Source: Marketwatch, Google Finance}
+
+\end{frame}
+
+% https://docs.google.com/spreadsheets/d/18M0LUbKakHxFRbQy0rqCKJI-eFjZkZu4SkjLEp2maCA/edit?gid=1620244217#gid=1620244217
+
+\begin{frame}[t]
+    \frametitle{4. Growth and the P/E Ratio}
+    \framesubtitle{ADBE}
+
+    \begin{itemize}
+        \item Software stocks had high PEs at the beginning of 2025.
+        \item Since then, EPS for ADBE has continued to grow.
+        \item Future growth expectations have come down, however, and so has the P/E ratio.
+    \end{itemize}
+
+    \centering
+    \includegraphics[width=0.8\textwidth]{Econ357/figures/02_mkts_adbe.png}
+
+    \blfootnote{Source: Marketwatch, Google Finance}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{4. Growth and the P/E Ratio}
+    \framesubtitle{NVDA v ADBE}
+
+    \centering
+    \includegraphics[width=\textwidth]{Econ357/figures/02_mkts_igv.png}
+
+    \blfootnote{Source: Yahoo Finance}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{4. Growth and the P/E Ratio}
+    \framesubtitle{Comparing Indices}
+
+ \centering
+    \includegraphics[width=\textwidth]{Econ357/figures/02_mkts_7_wsj.png}
+
+    \blfootnote{Source: Wall Street Journal, September 2026}
+
+\end{frame}
+
+% https://www.wsj.com/market-data/stocks/peyields?mod=md_usstk_view_pe_yield_full
+
+\begin{frame}[t]
+    \frametitle{5. Uses of the P/E Ratio}
+    \section{Uses of the P/E Ratio}
+
+    In contrast to the Gordon Growth Model, which we used to estimate the value of company, the P/E ratio is used to make \textit{relative} statements about prices.   
+    \vspace{1em}
+    
+    In particular, P/E ratios are often used to:
+    \begin{enumerate}
+        \item Compare the prices of similar companies
+        \item Price IPOs or acquisitions
+    \end{enumerate}
+    \vspace{1em}
+   
+
+\end{frame}
+
+
+
+\begin{frame}[t]
+    \frametitle{5. Uses of the P/E ratio}
+    \framesubtitle{Comparing Prices of Similar Companies}
+
+    % Requires: \usepackage{booktabs}
+    \begin{table}[h]
+        \caption{Bank PE Ratios, Sep 2026}
+        \label{tab:placeholder_label}
+        \centering
+        \begin{tabular}{lrr}
+            \toprule
+            Company & P/E (TTM) \\
+            \midrule
+            JPMorgan Chase \& Co. & 14.98 \\
+            Bank of America Corp.  & 13.29 \\
+            Wells Fargo \& Co. & 12.51 \\
+            Royal Bank of Canada  & 17.94 \\
+            Toronto-Dominion Bank  & 18.39 \\
+            Citigroup Inc. & 14.22 \\
+            HSBC Holdings PLC  & 14.53 \\
+            BNP Paribas S.A.  & 8.72 \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+
+    \blfootnote{Source: Wall Street Journal, September 2026}
+
+\end{frame}
+
+% https://www.wsj.com/market-data/quotes/US/XNYS/JPM
+
+\begin{frame}[t]
+    \frametitle{5. Uses of the P/E ratio}
+    \framesubtitle{Comparing Prices of Similar Companies}
+
+    % Requires: \usepackage{booktabs}
+    \begin{table}[h]
+        \centering
+        \caption{Automaker PE Ratios, July 2025}
+        \begin{tabular}{lrrrr}
+            \toprule
+            & \multicolumn{1}{c}{\begin{tabular}[c]{@{}c@{}}Market\\ Cap\\ \$ bn\end{tabular}} &
+            \multicolumn{1}{c}{\begin{tabular}[c]{@{}c@{}}Share Price, \$\\ (as of 7-16)\end{tabular}} &
+            \multicolumn{1}{c}{\begin{tabular}[c]{@{}c@{}}EPS,\\ TTM\end{tabular}} &
+            \multicolumn{1}{c}{\begin{tabular}[c]{@{}c@{}}PE Ratio,\\ TTM\end{tabular}} \\
+            \midrule
+            Ford (F)            & 44.6  & 11.25  & 1.25 & 9.00  \\
+            General Motors (GM) & 51.1  & 53.33  & 7.16 & 7.45  \\
+            Honda (HMC)         & 41.8  & 30.53  & 3.64 & 8.39  \\
+            Tesla (TSLA)        & 1{,}037 & 321.88 & 1.74 & \textbf{184.99} \\
+            BYD Company (BYD)   & 172.6 & 93.73  & 4.30 & 21.77 \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+
+    \blfootnote{Data from Yahoo Finance, as of 7-16-2025}
+
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{5. Uses of the P/E Ratio}
+
+The P/E ratio can be used to estimate the value of a company:
+
+\[
+P/E=\frac{\text{Price}}{\text{Earnings}}
+\]
+
+\begin{itemize}
+    \item Use the P/E ratios of comparable companies to select an
+    appropriate multiple.
+
+    \item For an IPO:
+    \[
+    \text{Implied Price}
+    =
+    \text{P/E Multiple}\times\text{EPS}.
+    \]
+
+
+    \item The appropriate multiple depends on factors such as growth,
+    risk, and etc.
+    \item \textbf{Example}: Jersey Mike's did an IPO in 2026.   The P/E ratio on their IPO was around 30x.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{6. Is the Stock Market Expensive?}
+    \framesubtitle{Comparing Prices Across Time}
+
+    \textbf{Cyclically Adjusted PE Ratio ("CAPE")}
+    \begin{itemize}
+        \item Created by Robert Shiller (Yale Professor, Nobel Prize 2013)
+        \item Today's price divided by average earnings over the past 10 years (both adjusted for inflation)
+        \item Data available back to 1880 
+        \item Advantage: smooths out business cycles (e.g. 2008)
+        \item Disadvantage: some prefer to use \textit{forward} earnings
+    \end{itemize}
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{6. Is the Stock Market Expensive?}
+    \framesubtitle{Comparing Prices Across Time}
+
+    \centering
+    \includegraphics[width=0.9\textwidth]{Econ357/figures/02_mkts_7_shiller1.png}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{5. Uses of the P/E ratio}
+    \framesubtitle{Comparing Prices Across Time}
+
+    \centering
+    \includegraphics[width=0.9\textwidth]{Econ357/figures/02_mkts_7_shiller2.png}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{6. Is the Stock Market Expensive?}
+    \framesubtitle{Comparing Prices Across Time}
+
+    Is the CAPE a useful signal for when stocks are expensive or cheap?
+    
+    \vspace{1em}
+    The inverse of the CAPE is the 'earnings yield'.   This could plausibly correspond with the expected earnings in the future, normalized by the price.     
+    
+    \vspace{1em}
+    (Remember that we thought about bond yields as an indicator of expected of returns.  However, in bonds the final price is fixed at the face value, whereas there is no analogous final price in equities.)
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{6. Is the Stock Market Expensive?}
+    \framesubtitle{Comparing Prices Across Time}
+
+    \centering
+    \includegraphics[width=0.9\textwidth]{Econ357/figures/02_mkts_7_shiller3.png}
+
+\end{frame}
+
+\end{document}

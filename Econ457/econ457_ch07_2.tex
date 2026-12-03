@@ -1,0 +1,561 @@
+\documentclass{beamer}
+
+\newcommand{\week}{Diversification - 2}
+
+\title{Diversification}
+\subtitle{Reference: Bodie et al, Ch 7}
+\author{Econ 457}
+\date{\week}
+
+% Reference the shared preamble
+\input{preamble}
+
+% Set the footer -- change 
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \vspace{2ex}
+  \hbox{%
+    % Left box: Econ 457
+    \begin{beamercolorbox}[wd=.4\paperwidth,ht=2.5ex,dp=1ex,left]{author in head/foot}%
+      \hspace{1em}Econ 457
+    \end{beamercolorbox}%
+    % Middle box: Week
+    \begin{beamercolorbox}[wd=.2\paperwidth,ht=2.5ex,dp=1ex,center]{date in head/foot}%
+      \centering\week
+    \end{beamercolorbox}%
+    % Right box: Slide numbers
+    \begin{beamercolorbox}[wd=.4\paperwidth,ht=2.5ex,dp=1ex,center]{date in head/foot}%
+      \hfill\insertframenumber{} 
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}
+    \frametitle{Outline}
+
+    \begin{enumerate}
+        \item Step 1: Maximize the Sharpe Ratio
+        \begin{itemize}
+            \item Intuition
+            \item Excess Returns and Standard Deviation
+            \item Maximization - Sharpe Ratio
+        \end{itemize}
+        \item Step 2: Decide on Cash Allocation
+        \item Three Asset Optimization: SPY, TLT, and GLD
+        \item Many Asset Optimization
+        \item Excel
+        \begin{itemize}
+            \item Correlations (last week's homework)
+            \item Solver (this week's homework)
+        \end{itemize}
+    \end{enumerate}
+\end{frame}
+
+
+\begin{frame}[t]
+    \frametitle{1. Step 1: Maximize the Sharpe Ratio}
+    \section{Step 1: Maximize the Sharpe Ratio}
+    \framesubtitle{Intuition}
+
+    What is the optimal combination of two assets?
+    \begin{itemize}
+        \item It is \textit{not} necessarily the combination that minimizes the variance
+        \item Instead, we define the optimal combination as the one that \textit{maximizes the Sharpe Ratio}, which is defined as the expected excess return per unit of volatility:
+        $$\frac{\mathbb{E}[r_p] - r_f}{\sigma_p}$$
+        \item Intuitively, the Sharpe Ratio is a measure of the efficiency of the portfolio.   The optimal portfolio is therefore the most efficient portfolio.
+    \end{itemize}    
+
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{1. Step 1: Maximize the Sharpe Ratio}
+    \framesubtitle{Expected Excess Returns}
+
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/ch7_1_spytlt_er.png} 
+
+\end{frame}
+
+\begin{frame}
+    \frametitle{1. Step 1: Maximize the Sharpe Ratio}
+    \framesubtitle{Standard Deviation}
+
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/ch7_1_spytlt_std.png} 
+
+\end{frame}
+
+\begin{frame}
+    \frametitle{1. Step 1: Maximize the Sharpe Ratio}
+    \framesubtitle{Standard Deviation}
+
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/ch7_1_spytlt_cov.png} 
+
+\end{frame}
+
+
+\begin{frame}
+    \frametitle{1. Step 1: Maximize the Sharpe Ratio}
+    \framesubtitle{Expected Excess Return and Standard Deviation}
+
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/ch7_1_spytlt_er_cov.png} 
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Step 1: Maximize the Sharpe Ratio}
+    \framesubtitle{Minimum Variance Portfolio}
+
+    \begin{itemize}
+        \item The \textbf{minimum variance portfolio} is constructed by finding weights $w$ that minimize the standard deviation of the portfolio.   
+        \item Graphically, it is the leftmost point on the graph in the previous slide. This requires some additional calculus, which we won't do in this class. 
+        \item For a portfolio with assets $X$ and $Y$, the weight on $X$ in the minimum variance portfolio is given by
+        \footnotesize
+        $$w_x = \frac{\sigma_y^2 - Cov(X,Y)}{\sigma_x^2 + \sigma_y^2 -2Cov(X,Y)}$$
+        \normalsize
+        \item For more assets, we have to use Excel or Python.
+        \item The minimum variance portfolio is NOT the optimal portfolio.  The optimal portfolio is the one that maximize the Sharpe Ratio.
+    \end{itemize}
+
+\end{frame}
+
+
+
+\begin{frame}
+    \frametitle{1. Step 1: Maximize the Sharpe Ratio}
+    \framesubtitle{Maximization Problem}
+
+    \centering
+    \includegraphics[width=0.8\textwidth]{Econ457/figures/ch7_1_spytlt_sharpe_no_lables.png} 
+
+    \blfootnote{The orange line is the "Capital Allocation Line"}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Step 1: Maximize the Sharpe Ratio}
+    \framesubtitle{Maximization Problem}
+
+    Maximize the Sharpe Ratio of the portfolio:
+    $$
+    \max_{w_i} S_p = \frac{\mathbb{E}(r_p) - r_f}{\sigma_p}
+    $$
+    s.t.
+    $$
+    w_{SPY} + w_{TLT} = 1
+    $$
+
+    As we did in the capital allocation problem, the approach is to substitute the expressions $\mathbb{E}(r_p)$, $\sigma_p$ and $w_{TLT}$.
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Step 1: Maximize the Sharpe Ratio}
+    \framesubtitle{Maximization Problem}
+
+    After substitution, the Sharpe Ratio is:
+    \footnotesize
+    $$
+    \frac{w_{SPY}*\mathbb{E}(R_{SPY})+(1-w_{SPY})\mathbb{E}(R_{TLT}) - r_f}{w_{SPY}^{2}*\sigma^{2}_{SPY} + (1-w_{SPY})^{2}*\sigma^{2}_{TLT} + 2*(w_{SPY})*(1-w_{SPY})*Cov(r_{SPY},r_{TLT})}
+    $$
+    \vspace{1em}
+    \normalsize
+
+    Then proceed in the same way:
+     \begin{itemize}
+         \item Take the derivative with respect to $w$
+         \item Set the derivative equal to zero
+         \item Finally solve for $w$.
+    \end{itemize}
+    You will not be asked to do this maximization on a midterm or final.   However, you should understand what is being maximized and why.   See the following practice problem.
+
+\end{frame}
+
+\begin{practiceframe}[t]
+    \frametitle{1. Step 1: Maximize the Sharpe Ratio}
+    \framesubtitle{Maximization Problem}
+
+    \footnotesize
+    You are constructing a portfolio that uses risky assets A and B.   You can also include T-Bills.   The data are as follows:
+
+    \begin{table}
+    \begin{tabular}{lcc}
+    \toprule
+    & Expected Return & Standard Deviation \\
+    \midrule
+    A & 10\% & 20\% \\
+    B & 30\% & 60\% \\
+    T-Bills & 5 & 0 \\
+    \bottomrule
+    \end{tabular}  
+    \end{table} 
+    The correlation between A and B is -0.2
+    \begin{enumerate}
+        \item Sketch the opportunity set for a risky portfolio that only combines A and B.  (Hint: The minimum variance portfolio is given by $\frac{\sigma_y^2 - Cov(X,Y)}{\sigma_x^2 + \sigma_y^2 -2Cov(X,Y)}$)
+        \item Sketch the Capital Allocation Line and identify the optimal portfolio
+    \end{enumerate}
+    
+\end{practiceframe}
+
+
+\begin{frame}[t]
+    \frametitle{1. Step 1: Maximize the Sharpe Ratio}
+    \framesubtitle{SPY and TLT}
+
+    Using the actual data on SPY and TLT
+    \vspace{1em}
+
+    \textbf{Summary Statistics:}
+    \begin{itemize}
+        \item Risk Premium (SPY): $\mathbb{E}[r_{SPY}] - r_{f} = 9.4\%$
+        \item Risk Premium (TLT): $\mathbb{E}[r_{TLT}] - r_{f} = 3.1\%$
+         \item Expected Return (SPY): $\mathbb{E}[r_{SPY}] = 13.4\%$
+        \item Expected Return (TLT): $\mathbb{E}[r_{TLT}] = 7.1\%$
+        \item Standard Deviation (SPY): $\hat{\sigma}_{SPY} = 14.8\%$
+        \item Standard Deviation (TLT): $\hat{\sigma}_{TLT} = 13.6\%$
+        \item Covariance: $\widehat{\text{Cov}}(SPY,TLT) = -21.09$
+        \item Correlation: $\hat{\rho}_{SPY,TLT} = -0.104$
+    \end{itemize}
+
+\end{frame}
+
+
+
+\begin{frame}
+    \frametitle{1. Step 1: Maximize the Sharpe Ratio}
+    \framesubtitle{SPY and TLT}
+
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/ch7_1_spytlt_sharpe.png}
+
+\end{frame}
+
+\begin{excelframe}[t]
+    \frametitle{1. Step 1: Maximize the Sharpe Ratio}
+    \framesubtitle{Excel Optimization}
+
+    \centering
+    \includegraphics[width=0.8\textwidth]{Econ457/figures/ch7_2_excel.png}
+
+\end{excelframe}
+
+
+\begin{frame}[t]
+    \frametitle{1. Step 1: Maximize the Sharpe Ratio}
+    \framesubtitle{SPY and TLT}
+
+    Note that the Sharpe Ratio of the portfolio with $w = 0.67$ is \textit{higher}
+    than the Sharpe Ratio of the S\&P:
+
+    \begin{table}
+        \caption{Sharpe Ratios}
+        \begin{tabular}{lrrr}
+            \toprule
+            & Risk Premium & Std Dev & Sharpe Ratio\\
+            \midrule
+            SPY & 9.4 & 14.8 & 0.63\\
+            TLT & 3.1 & 13.6 & 0.22\\
+            \midrule
+            67\% SPY & & &\\
+            + 33\% TLT & 7.35 & 10.51 & 0.69 \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+
+\end{frame}
+
+
+\begin{practiceframe}
+    \frametitle{1. Step 1: Maximize the Sharpe Ratio}
+
+    \footnotesize
+    The universe of available securities includes two risky stock funds, A  and B, and T-bills.   The data for the universe are as follows:
+
+    \begin{table}
+        \caption{Sharpe Ratios}
+        \begin{tabular}{lrrr}
+            \toprule
+            & Expected Return & Std Dev\\
+            \midrule
+            A & 10\% & 20\%\\
+            B & 30\% & 60\%\\
+            T-bills & 5\% & \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+    The correlation between A and B is -0.2
+
+    \begin{enumerate}
+        \item Draw the opportunity set of funds A and B
+        \item Find the optimal risky portfolios, P, and its expected return and standard deviation
+        \item Find the slop of the CAL supported by T-bills and portfolio P
+    \end{enumerate}
+
+
+    \blfootnote{We will not solve this in class, but the strategy is identical to the example we did with SPY and TLT.   You should try to replicate this, for practice}
+
+\end{practiceframe}
+
+\begin{frame}[t]
+    \frametitle{Step 2. Decide on Cash Allocation}
+    \section{Step 2. Decide on Cash Allocation}
+    \framesubtitle{Step 2: Decide on Cash Allocation}
+
+    \begin{itemize}
+    \item The next decision is how much risk you want to take in your 
+    portfolio.  
+    \item This is accomplished using the capital allocation 
+    process we discussed last week, with the only difference being that 
+    you are now allocating between cash and the optimal portfolio, 
+    rather than cash and the S\&P.
+    \item Note that the allocation line is once again the \textit{capital allocation line (CAL)}, 
+    as the Capital Markets Line (CML) only referred to the case where the risky portfolio was the S\&P.
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}
+    \frametitle{Step 2. Decide on Cash Allocation}
+    \framesubtitle{SPY and TLT, with some indifference curves}
+
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/ch7_1_spytlt_sharpe_opt.png}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{Summary: Optimal SPY and TLT Portfolio}
+    \framesubtitle{For a given investor}
+
+    In order to find the optimal allocation between three assets (SPY, TLT, and cash) for a given investor, follow these steps:
+
+    \begin{enumerate}
+        \item Estimate return and risk characteristics of the risky assets and the risk-free asset
+        \item Find optimal allocation between SPY and TLT by maximizing the Sharpe Ratio.  
+        \item Find optimal allocation to cash, using indifference curves
+    \end{enumerate}
+    \vspace{1em}
+
+    Note that all investors will use same weights for SPY and TLT within their allocation to risky assets.  These weights maximize the Sharpe Ratio and produce the most efficient risky portfolio.   Investors will then have different allocations to cash, depending on their personal indifference curves.
+
+\end{frame}
+
+
+\begin{frame}[t]
+    \frametitle{3. Three Asset Optimization: SPY, TLT, and GLD}
+    \section{Three Asset Optimization: SPY, TLT, and GLD}
+    \framesubtitle{Total Return Series}
+
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/ch7_2_spytltgld.png}
+
+    \blfootnote{Data Source: Yahoo Finance}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Three Asset Optimization: SPY, TLT, and GLD}
+    \framesubtitle{Expected Return}
+
+    \centering
+    \includegraphics[width=0.75\textwidth]{figures/ch7_2_spytltgld_er.png}
+
+    \blfootnote{Data Source: Yahoo Finance, $E[r_{spy}]= 13\%$, $E[r_{tlt}] = 6.7\%$, $E[r_{gld}] = 13.1\%$}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Three Asset Optimization: SPY, TLT, and GLD}
+    \framesubtitle{Standard Deviation}
+
+    \centering
+    \includegraphics[width=0.75\textwidth]{figures/ch7_2_spytltgld_std.png}
+
+    \blfootnote{Data Source: Yahoo Finance, $\sigma_{spy}$ = 15\%, $\sigma_{tlt}$=14\%, $\sigma_{gld}$=16.6\%}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Three Asset Optimization: SPY, TLT, and GLD}
+    \framesubtitle{Expected Return and Standard Deviation}
+
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/ch7_2_spytltgld_er_std.png}
+
+    \blfootnote{Data Source: Yahoo Finance}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Three Asset Optimization: SPY, TLT, and GLD}
+    \framesubtitle{Capital Allocation Line}
+
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/ch7_2_spytltgld_er_std_with_cal.png}
+
+    \blfootnote{Data Source: Yahoo Finance}
+
+\end{frame}
+
+\begin{practiceframe}[t]
+    \frametitle{3. Three Asset Optimization}
+    \framesubtitle{Practice}
+
+    \begin{enumerate}
+        \item Stocks offer an expected rate of return of 18\% with a standard deviation of 22\%.   Gold offers an expected return of 10\% with a standard 
+        deviation of 30\%.   
+        \begin{itemize}
+            \item Would anyone hold gold? Demonstrate why or why not with a graph.
+            \item Reanswer the question above if the correlation coefficient between gold and stocks equal 1.
+            \item Could the set of assumptions in the second part (where correlation equals 1) be an equilibrium?   Why or why not?   (To be covered in the next section of the class, but think about it now)
+        \end{itemize}
+
+    \end{enumerate}
+
+\end{practiceframe}
+
+
+\begin{frame}[t]
+    \frametitle{4. Many Asset Optimization}
+    \section{Many Asset Optimization}
+    \framesubtitle{Sharpe Ratios}
+
+    \footnotesize
+    \begin{table}
+        \caption{ETF Performance Statitics - Excess Returns}
+        \begin{tabular}{llrrr}
+        \toprule
+        & Start Date & Mean (\%) & Std Dev (\%) & Sharpe Ratio \\
+        Ticker &  &  &  &  \\
+        \midrule
+        SPY & 1993-01 & 8.440 & 14.820 & 0.569 \\
+        TLT & 2002-07 & 3.090 & 13.660 & 0.226 \\
+        GLD & 2004-11 & 9.180 & 16.680 & 0.550 \\
+        EWW & 1996-03 & 9.420 & 26.570 & 0.355 \\
+        EWD & 1996-03 & 8.640 & 24.470 & 0.353 \\
+        EWH & 1996-03 & 4.630 & 24.100 & 0.192 \\
+        EWI & 1996-03 & 6.440 & 23.820 & 0.271 \\
+        EWJ & 1996-03 & 1.170 & 17.700 & 0.066 \\
+        EWL & 1996-03 & 6.350 & 16.610 & 0.382 \\
+        EWP & 1996-03 & 7.980 & 23.650 & 0.338 \\
+        \bottomrule
+        \end{tabular}
+    \end{table}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{4. Many Asset Optimization}
+    \framesubtitle{Expected Return and Standard Deviations}
+
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/ch7_2_etfs.png}
+
+    \blfootnote{Data Source: Yahoo Finance}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{4. Many Asset Optimization}
+    \framesubtitle{Global Minimum Variance Portfolio}
+
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/ch7_2_etfs_with_gmv.png}
+
+    \blfootnote{Data Source: Yahoo Finance}
+
+\end{frame}
+
+
+\begin{frame}[t]
+    \frametitle{4. Many Asset Optimization}
+    \framesubtitle{Capital Allocation Line and Optimal Portfolio}
+
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/ch7_2_etfs_with_gmv_cal.png}
+
+    \blfootnote{Data Source: Yahoo Finance}
+
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{4. Many-Asset Optimization}
+\framesubtitle{Procedure}
+
+Steps for constructing an optimal portfolio with many risky assets:
+
+    \begin{enumerate}
+        \item Estimate the vector of expected returns and the
+        variance--covariance matrix.
+        
+        \item Construct the feasible set and identify the mean--variance
+        efficient frontier. The Global Minimum-Variance Portfolio is the
+        leftmost point on this frontier.
+        
+        \item Given the risk-free rate, identify the risky portfolio that
+        maximizes the Sharpe ratio. This is the tangency portfolio.
+        
+        \item Draw the Capital Allocation Line through the risk-free asset
+        and the tangency portfolio.
+        
+        \item Choose the point on the Capital Allocation Line that is tangent
+        to the investor's highest attainable indifference curve. This
+        determines the allocation between the tangency portfolio and cash.
+    \end{enumerate}
+
+\end{frame}
+
+\begin{frame}[t]
+\frametitle{4. Many-Asset Optimization}
+\framesubtitle{Procedure}
+
+    \begin{itemize}
+        \item The framework described on the previous slide is known as
+    \textit{Markowitz mean--variance analysis}
+    \item This is the foundation of
+    "Modern Portfolio Theory". 
+    \item Harry Markowitz received the 1990 Nobel Prize in Economics for developing the theory of portfolio choice.
+    \end{itemize}
+
+\end{frame}
+
+\begin{excelframe}[t]
+    \frametitle{5. Excel}
+    \section{Excel}
+    \framesubtitle{Correlations (last week's homework)}
+
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/ch7_2_correlations.png}
+
+\end{excelframe}
+
+\begin{excelframe}[t]
+    \frametitle{5. Excel}
+    \framesubtitle{Correlations (last week's homework)}
+
+    Takeaways
+
+    \begin{itemize}
+        \item Correlations are based on [monthly] returns (not a total return index).  The levels may look similar -- they all go up -- but it's the changes that matter.
+        \item Correlations take out the mean.  Series A-C have a mean increase of 2\%, but that gets removed 
+        in the correlation calculation.  Series D has a mean increase of 4\%, but that also gets removed.
+        \item Correlations are disproportionately impacted by the observations with the 
+        largest moves.   Series A and C are identical except for observation 50.   That single observation, which is the one with 
+        the largest change, drives the negative correlation.
+    \end{itemize}
+
+\end{excelframe}
+
+
+
+
+
+\end{document}

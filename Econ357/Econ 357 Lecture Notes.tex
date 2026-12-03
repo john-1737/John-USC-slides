@@ -1,0 +1,322 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}	% Para caracteres en español
+\usepackage{amsmath,amsthm,amsfonts,amssymb,amscd}
+\usepackage{multirow,booktabs}
+\usepackage[table]{xcolor}
+\usepackage{fullpage}
+\usepackage{lastpage}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{mathrsfs}
+\usepackage{wrapfig}
+\usepackage{setspace}
+\usepackage{calc}
+\usepackage{multicol}
+\usepackage{cancel}
+\usepackage[retainorgcmds]{IEEEtrantools}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath}
+\newlength{\tabcont}
+\setlength{\parindent}{0.0in}
+\setlength{\parskip}{0.05in}
+\usepackage{empheq}
+\usepackage{framed}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\colorlet{shadecolor}{orange!15}
+\parindent 0in
+\parskip 12pt
+\geometry{margin=1in, headsep=0.25in}
+\theoremstyle{definition}
+\newtheorem{defn}{Definition}
+\newtheorem{reg}{Rule}
+\newtheorem{exer}{Exercise}
+\newtheorem{note}{Note}
+
+% Each lecture starts on a new page
+\usepackage{titlesec}
+\newcommand{\sectionbreak}{\clearpage}
+
+
+\begin{document}
+\setcounter{section}{0}
+\title{Econ 457 Lecture Notes}
+
+\thispagestyle{empty}
+
+% Some tools:
+% Equation: \begin{equation}
+% Notes: \begin{note}
+% Shaded area: \begin{shaded}
+% Definition: \begin{defn}
+
+
+\begin{center}
+{\LARGE \bf Econ 357}\\
+{\bf Lecture Notes}\\
+\end{center}
+
+\section{Lecture 1}
+\subsection{Balance Sheets}
+
+\begin{itemize}
+\item \textbf{Balance Sheets} 
+\end{itemize}
+
+\includegraphics[width=1\textwidth]{Econ357/figures/Notes_hh_bs.png}
+
+
+\includegraphics[width=1\textwidth]{Econ357/figures/Notes_corp_bs.png}
+
+\section{Lecture 2}
+
+\subsection{IPOs}
+
+SpaceX Balance Sheet (q2-2026, after IPO)\\
+
+\begin{tabular}{lrlr}
+    \toprule
+    \textbf{Assets}\\
+    Property & 65 \\ 
+    Cash & 93 \\
+    Other & 30 \\
+    \textit{Total} & 192 \\
+    \midrule
+    \textbf{Liabilities}\\
+    Debt & 36 \\
+    Other & 30 \\
+    \textit{Total} & 65\\
+    \midrule
+    Shareholders Equity & 127 \\
+\end{tabular}
+
+Notes
+\begin{itemize}
+    \item SpaceX raised cash in IPO, which is why it has so much cash now
+    \item SpaceX issued \$25 bn in long term debt (IG-rated) in July, in order to fund long term investments
+    \item Why would a company do an IPO?   Cash out founders, public market benefits (debt underwriting), cash needs
+    \item Note that the value of the company is not the "net worth".   Value of owning the company is due to ongoing revenue.  Think about an individual.   You may not have a lot of assets right now, but if you were to sell a portion of your future earnings it would be for a positive sum.   Most of us can't IPO ourselves, but some can get close.   For example, LeBron James reportedly borrowed \$300 million against his future earnings, mostly his lifetime contract with Nike.
+\end{itemize}
+
+\subsection{Transaction Costs}
+\textbf{Transaction Costs}
+\begin{itemize}
+\item The time and money spent in carrying out financial transactions
+\end{itemize}
+\textbf{Risk Sharing }
+\begin{itemize}
+\item Create and sell assets with risk characteristics that investors want, and buy assets with risk characteristics that issuers want.   Sometimes this means more risk, sometimes it means less risk.   Sometimes it means different risk.
+\end{itemize}
+Information Costs
+\begin{itemize}
+\item Financial transactions are often characterized by asymmetric information -- that is one party has information that the other party does not.   For example, a borrower has better information about ability to repay than the lender.
+\item Adverse selection -- asymmetric information \textit{before} the transaction occurs
+\item Moral hazard -- asymmetric information \textit{after} the transaction occurs
+\end{itemize}
+
+\section{Lecture 3: Market Returns}
+
+\subsection{Total Returns}
+    \begin{shaded}
+    \subsection{Practice: Dividends}
+     Stock X just paid a dividend of \$10.  You then buy Stock X for \$1000, hold it for one year during which time it pays 4 more dividends of the same amount.   After one year you then sell the stock for \$1100.  What was your total return?\\
+     \vspace{1em}
+    $$ \text{Total Return} = \frac{4\times10 + 10}{1000} = 50\% $$
+    
+    \end{shaded}
+
+    \begin{shaded}
+        \subsection{Practice: More Total Returns}
+        \begin{enumerate}
+        \item Based on the information below, what is the total return for an investor in Coca-Cola (KO) that purchased the stock on Jan 1, 2025 and sold it one year later.\\
+        Price:
+            \begin{itemize}
+                \item Jan 1, 2025:  \$61.87
+                \item Dec 31, 2025: \$69.93
+            \end{itemize}
+    	Dividends: 
+            \begin{itemize}
+                \item \$0.51 per quarter 
+            \end{itemize}
+
+            \begin{align*}
+            \text{Total Return} &= \frac{(69.93-61.87) + 0.51\dot4}{61.87} = 16\%\\
+            \text{Capital Gain} &= \frac{(69.93-61.87)}{61.87} = 13\%\\
+            \text{Income Return} &= \frac{0.51\dot4}{61.87} = 3\%
+            \end{align*}
+    
+        \item Consider a 10-year Treasury bond that has a 4.25\% coupon, which is paid semi-annually and is based on the face value of the bond (i.e. \$100).   An investor purchases this bond for \$97.26 on Jan 1, 2025.   She sells the bond one year later and realizes a total return of 8.2\%.   What price did she sell the bond for?
+
+        \begin{align*}
+            &\text{Total Return} = 8.2\% = \frac{\text{Sale Price} - 97.26 + 4.25}{97.26} \\
+            &0.082 \times 97.26 = \text{Sale Price} - 97.26 + 4.25 \\
+            &0.082 \times 97.26 + 97.26 - 4.25 = \text{Sale Price} \\
+            &100.99 = \text{Sale Price}
+        \end{align*}
+        
+        \end{enumerate}
+    \end{shaded}
+
+\section{Lecture 4: Bonds 1}
+
+\subsection{Practice: Future Values and Discounting}
+
+    \begin{shaded}
+    \begin{itemize}
+    \item An pension fund started with $\$1,000,000$ in 1926.   Their investments have realized an average rate of return of 7.2\% every year since.  
+    \begin{itemize}
+        \item Use the formula for compounding returns to determine the size of the pension today.
+        \item How long will it take for the pension fund to double in value?
+    \end{itemize}
+    $$FV = 1m*(1.072)^{100} = 1m*1,045 \approx \$1bn$$
+    Doubles approximately every 10 years
+    
+    \item The pension fund is considering buying a security that will be worth $10,000$ in 5 years.  The security has no risk.   The pension fund expects to continue to earn $7.2\%$ on its investments over the next 5 years.   What price would the pension fund be willing to pay for the security today? 
+    $$PV = \frac{10,000}{(1+0.072)^{5}} = 7,065.5$$
+    \end{itemize}
+    \end{shaded}
+
+    \subsection{Practice: Bond Prices}
+        \begin{shaded}
+            Consider a coupon bond with a $\$1,000$ face value and pays annual coupons of $5\%$. 
+        \begin{enumerate}
+        \item If this bond has 2 years to maturity, and has a yield to maturity of $3\%$, what is the current price of the bond?
+        \item If this bond has 2 years to maturity, and has a yield to maturity of $8\%$, what is the current price of the bond?
+        \end{enumerate}
+
+        \begin{align*}
+            P &= \frac{50}{1.03} + \frac{50}{1.03^2} + \frac{1000}{1.03^2}\\
+            &= \$1,038\\
+        P &= \frac{50}{1.08} + \frac{50}{1.08^2} + \frac{1000}{1.08^2}\\
+            &= \$946.5
+        \end{align*}
+        
+        \end{shaded}
+
+\subsection{Why do bonds initially price at par?}
+
+Following Winston, p 89.   The generic bond pricing equation is:
+
+$$P = \sum_{i=0}^{T}\frac{c_i}{(1+r)^t} + \frac{1,000}{(1+r)^T}$$
+
+Let $y_i=(1+r)^i$.   Then use the algebra trick of rewriting infinite sums to get:
+\begin{align*}
+    \sum_{i=0}^{\infty}\frac{c_i}{(1+r)^t} &= \sum_{i=0}^{\infty}c_iy_i\\
+        &= \frac{c_i}{1-y_i}    
+\end{align*}
+And 
+\begin{align*}
+    \sum_{i=0}^{T}\frac{c_i}{(1+r)^t} &= \sum_{i=0}^{\infty}c_iy_i - \sum_{i=T+1}^{\infty}c_iy_i\\
+        &= \frac{c_i}{1-y_i} - y_T\frac{c_i}{1-y_i}  \\
+        &= (1-y_T) \frac{c_i}{1-y_i} 
+\end{align*}
+
+\section{Lecture 5: Bond Supply and Demand}
+
+\section{Lecture 6: Market for Money}
+
+\section{Lecture 7: Bond Characteristics}
+
+\section{Lecture 8: Equities and DDM}
+
+\textit{Gordon Growth Model}
+    \begin{align*}
+        V_0 &= \sum_{i=1}^{\infty} \frac{(1+g)D_0}{(1+k)} \\
+        \text{let } a = \frac{(1+g)}{(1+k)} \\
+            &= \sum_{i=1}^{\infty} Da^i \\
+        \text{multiply by a, subtract from both sides, terms cancel}\\
+        V_0 - aV_0 &= Da \\
+        (1-a)V_0 &= Da \\ 
+        V_0 &= \frac{Da}{1-a} \\
+        \text{substituting} \\
+        V_0 &= D \frac{\frac{(1+g)}{(1+k)}}{1-\frac{(1+g)}{(1+k)}}\\
+         &= D \frac{\frac{(1+g)}{(1+k)}}{\frac{(k-g)}{(1+k)}}\\
+         &= D \frac{1+g}{k-g} = \frac{D_1}{k-g}\\
+    \end{align*}
+
+
+
+\section{Readings Questions}
+\subsection{Reading 1: Black Swans}
+\begin{itemize}
+\item Definition of a Black Swan
+\begin{itemize}
+\item First, it is an outlier, as it lies outside the realm of regular expectations, because nothing in the past can convincingly point to its possibility. Second, it carries an extreme impact. Third, in spite of its outlier status, human nature makes us concoct explanations for its occurrence after the fact, making it explainable and predictable....I stop and summarize the triplet: rarity, extreme impact, and retrospective (though not prospective) predictability. 
+\end{itemize}
+\item Examples of Black Swans?
+\item How does this fit in with the standard definitions of risk?
+\begin{itemize}
+\item The central idea of this book concerns our blindness with respect to randomness, particularly the large deviations: Why do we, scientists or nonscientists, hotshots or regular Joes, tend to see the pennies instead of the dollars
+\end{itemize}
+\item How do people understand and explain Black Swans \textit{after the fact}?
+\item What were some of the consequences that the Economist predicted?
+
+\begin{itemize}
+\item "The collapse in demand greatly exceeds that after the financial crisis. Saving may be elevated for years. Low and even negative interest rates are more likely to last. This will prop up asset prices even as economies are weak. Firms are more aware of the risks of supply chains that are both sprawling and fragile; covid-19 will increase the desire to bring them closer to home, and to diversify suppliers. And the pandemic is hastening digitisation. Consumers' switch from physical retail towards e-commerce has quickened, and they have got used to getting some health-care and education services online."
+\item "The spread of covid-19 has coincided with, and to an extent exacerbated, escalating tensions between China and America."
+\item "For domestic politics in the rich world, the pandemic represents a challenge to the status quo. Unlike the financial crisis, this is not Wall Street's fault. But the juxtaposition of a weak economy with high asset prices that result from low interest rates could provoke public anger, especially if it coincides with unemployment concentrated among poorly paid service-sector worker"
+\end{itemize}
+
+\end{itemize}
+
+
+\subsection{Reading 2: LTCM and Situational Awareness}
+
+\subsection{Reading 3: Venture Capital}
+
+\begin{itemize}
+\item Why are there persistent excess returns in Venture Capital?   Why doesn't more money come in, drive down prices, and then lower returns?   There was a huge inflow of capital in 2022 to Venture.   Won't know for years what it will do to returns.   \textit{Important point here about valuations and returns.}  
+\item What is scarce?   Capital?  NO.   Skills?  Maybe.   Networks?   YES!
+\item "Fewer than 1 percent of companies that get formed every year receive venture capital backing, but if you look at the years since 1995, half of all the companies that go public got venture backing, and three-quarters of the market cap from those companies derived from venture-backed companies. Tiny share get the money less than 1 percent but three-quarters of the market cap is the result."
+\item Why the clustering?
+\item The Power Law: " They didn’t call it the power law, but they had the idea that one or two bets in a portfolio of ten would make all their money.  The logic of the power law is that, if all of your money will come from a couple of outlier bets, you better bet on outliers. It’s no good betting on something that looks normal because then everybody else will be doing a similar thing. You won’t be differentiated. You won’t have a moat around your company, and you won’t make supernormal returns."
+\item Mallaby criticisms of venture:
+\begin{itemize}
+    \item Too white/male
+    \item move fast and break things -- not socially productive
+    \item mostly in tech, social media, not necessarily good for society
+    \item enables bubbles 
+    \item limits on what can be done w venture.  CRISPR came out of a university, need basic science functioning.   Chip fobs need very high fixed costs.
+\end{itemize}
+\item "The interesting thing about Long-Term Capital Management, which people forget, is that the Fed convened the creditors of Long-Term Capital Management at the Fed offices in New York, but it refused to provide any taxpayer money whatsoever to backstop Long-Term Capital Management. That was salutary."
+\end{itemize}
+
+\subsection{Reading 4: Richard Thaler}
+
+\begin{itemize}
+\item Endowment effect -- experiment with Khaneman and mugs.   For stocks, investors hang onto winners for too long.
+\item Mental accounting and reference points -- investors care about where they bought the stock, rather than the value of hte stock
+\item House money effect -- if we are up, we are more likely to take risk (let your winners ride)
+\item "Experiments with test subjects who can choose between different investments show that people are sensitive to the choice of time horizon.  Investors tend to prefer low-risk securities over short time horizons, but when they are presented with the potential results of various investments over a longer time horizon, they are more likely to choose higher risk securities, such as shares."
+\item It is often easier to promise to save more in the future, particularly if they expect their salary to increase. This insight has been used in the “Save More Tomorrow” programme, designed by Thaler and Shlomo Benartzi as a means of increasing individual occupational pension savings
+\end{itemize}
+
+\textbf{Efficient Markets Hypothesis}
+\begin{enumerate}
+\item No free lunch.  You can't beat the market
+\item The price is right.   Asset prices reflect their intrinsic value
+\end{enumerate}
+
+The following three things cannot be true -- markets are efficient, investors are rational, financial intermediation is 9\% of GDP.
+
+CUBA closed end fund.   What is a closed end fund?  It's just a mutual fund (business) that holds a set number of assets.   These are nice because you can see two prices -- the price of hte fund and the price of the underlying assets.  Those should, generally, be close, right?  
+
+\subsection{Reading 5: Robert Shiller}
+
+Twelve Precipitating Factors of the 1982-2000 Stock Market Boom
+\begin{enumerate}
+\item The arrival of the internet at a time of solid earnings growth
+\item Triumphalism and the decline of foreign economic rivals
+\item Culture and political changes favoring business sources
+\item A Republican Congress and capital gains tax cuts
+\item The baby boom and its perceived effects on the markets
+\item An expansion in media reporting of business news
+\item Analysts increasingly optimistic forecast
+\item The expansion of defined contribution pension plans
+\item The growth of mutual funds
+\item The decline of inflation and the effects of money illusion
+\item Expansion of the volume of trade: discount brokers, day traders, and twenty-four-hour trading
+\item The rise of gambling opportunities
+\end{enumerate}
+
+\end{document}

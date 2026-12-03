@@ -1,0 +1,694 @@
+\documentclass{beamer}
+
+\newcommand{\week}{Returns: Evaluation}
+
+\title{Evaluating Financial Market Returns}
+\subtitle{Evaluation \\ Reference: Bodie et al, Ch 5}
+\author{Econ 457}
+\date{\week}
+  
+% Reference the shared preamble
+\input{preamble}
+
+% Set the footer -- change 
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \vspace{2ex}
+  \hbox{%
+    % Left box: Econ 457
+    \begin{beamercolorbox}[wd=.4\paperwidth,ht=2.5ex,dp=1ex,left]{author in head/foot}%
+      \hspace{1em}Econ 457
+    \end{beamercolorbox}%
+    % Middle box: Week
+    \begin{beamercolorbox}[wd=.2\paperwidth,ht=2.5ex,dp=1ex,center]{date in head/foot}%
+      \centering\week
+    \end{beamercolorbox}%
+    % Right box: Slide numbers
+    \begin{beamercolorbox}[wd=.4\paperwidth,ht=2.5ex,dp=1ex,center]{date in head/foot}%
+      \hfill\insertframenumber{} 
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}[t]
+    \frametitle{Outline}
+
+    Previously we covered measuring total returns (HPR, EAR, etc).   Then we covered how those returns are distributed.   Today we will talk about evaluating those returns.   Evaluation requires comparing the returns with something.
+
+    \vspace{2em}
+
+    \begin{enumerate}
+        \item Inflation \& Real Returns
+        \item Risk-free Returns \& Excess Returns (Sharpe Ratio)
+        \item Index Returns \& Excess Returns (Information Ratio)
+        \item Excel
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Inflation \& Real Returns}
+    \section{Inflation and Real Returns}
+    \framesubtitle{Long Run View}
+
+    \centering{
+      \includegraphics[width=0.8\textwidth]{figures/ch5_2_fig_1871-2025.png}
+    }
+      \tiny{
+      \begin{table}
+      \begin{tabular}{lr}
+      \toprule
+      & Annualized Rate \\
+      \midrule
+      S\&P 500 Total Return & 9.92 \\
+      CPI Inflation & 2.16 \\
+      S\&P 500 Real TR& 7.82 \\
+      \bottomrule
+      \end{tabular}
+      \end{table}
+      }
+    \blfootnote{Data Source: Robert Shiller}
+
+\end{frame}
+
+
+\begin{frame}[t]
+    \frametitle{1. Inflation \& Returns}
+    \section{Real v Nominal Returns}
+    \framesubtitle{What Is Inflation?}
+
+    \begin{itemize}
+        \item Inflation is a sustained increase in the general
+        price level of goods and services in an economy.
+
+        \item Inflation reduces the purchasing power of money:
+        a dollar buys fewer goods and services when prices are higher.
+
+        \item Inflation is typically measured using a price index,
+        which tracks the cost of a representative basket of goods and services.
+
+        \item The inflation rate is the percentage change in the
+        price index over time:
+        \[
+        \pi_t = \frac{P_t-P_{t-1}}{P_{t-1}}
+        \]
+
+        \item In the U.S., common measures include the
+        Consumer Price Index (CPI) and the
+        Personal Consumption Expenditures (PCE) price index.
+    \end{itemize}
+
+\end{frame}
+
+
+
+\begin{frame}[t]
+    \frametitle{1. Inflation \& Returns}
+    \framesubtitle{Definitions}
+
+    \textbf{Definitions}
+
+    \begin{itemize}
+        \item \textbf{Nominal returns}: the percentage change in the value of an investment measured in current dollars.   Not adjusted for inflation.
+        \item \textbf{Real returns}: Returns that are adjusted for inflation.   Real returns are the equivalent to the change in purchasing power.
+        \begin{itemize}
+            \item If prices increase, the real returns will be less than the nominal returns.   Think about an investment account that increases in value.   That's good!   You may be able to buy more stuff.  But, if prices also increase, then you will be able to buy less stuff than you otherwise would, which is less good.
+        \end{itemize}
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Inflation \& Returns}
+    
+    \centering
+    \includegraphics[width=1\textwidth]{Econ357/figures/02_mkts_1_cpi.png}
+
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Inflation \& Real Returns}
+    \framesubtitle{1970}
+
+    \centering{
+      \includegraphics[width=0.8\textwidth]{figures/ch5_2_fig_1970s.png}
+    }
+      \tiny{
+      \begin{table}
+      \begin{tabular}{lr}
+      \toprule
+      & Annualized Rate \\
+      \midrule
+     S\&P 500 Total Return & 6.56 \\
+      CPI Inflation & 7.16 \\
+      S\&P 500 Real TR & -0.53 \\
+      \bottomrule
+      \end{tabular}
+      \end{table}
+      }
+    \blfootnote{Data Source: Robert Shiller}
+
+\end{frame}
+
+
+
+\begin{frame}[t]
+    \frametitle{1. Inflation \& Real Returns}
+    \framesubtitle{2021 \& 2022}
+
+    \centering{
+      \includegraphics[width=0.8\textwidth]{figures/ch5_2_fig_2021.png}
+    }
+      \tiny{
+      \begin{table}
+      \begin{tabular}{lr}
+      \toprule
+      & Annualized Rate \\
+      \midrule
+      S\&P 500 Total Return & 5.11 \\
+      CPI Inflation & 6.62 \\
+      S\&P 500 Real TR & -1.35 \\
+      \bottomrule
+      \end{tabular}
+      \end{table}
+      }
+    \blfootnote{Data Source: Robert Shiller}
+
+\end{frame}
+
+
+\begin{frame}[t]
+    \frametitle{1. Inflation \& Real Returns}
+    \framesubtitle{Computing Real Returns}
+
+    \vspace{-0.5em}
+    Two approaches to calculating real returns for a monthly series:
+    \vspace{0.5em}
+
+    \textbf{1. Adjust all dollar values to be ``real''}
+    \begin{itemize}
+        \item For a dollar value recorded in month $y$, convert it to a
+        ``real'' value by dividing by
+        $\frac{\text{CPI}_y}{\text{CPI}_{initial}}$, where
+        $\text{CPI}_y$ is the CPI index on the date the value was recorded
+        and $\text{CPI}_{initial}$ is the CPI index in the initial period.
+
+        \item Do this for both prices and dividends.
+
+        \item Calculate total returns now using these ``real''  series.
+    \end{itemize}
+
+    \textbf{2. Calculate the real total return each month}
+    \begin{itemize}
+        \item Calculate the nominal total return in the normal way.
+
+        \item Convert the gross return to a real gross return:
+        \[
+        1+r_t^{real}
+        =
+        \frac{1+r_t^{nominal}}
+        {\text{CPI}_t/\text{CPI}_{t-1}}
+        \]
+
+        \item The result is the ``real'' total return for that month.
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Inflation \& Real Returns}
+    \subsection{Fisher Equation}
+    \framesubtitle{Fisher Equation}
+    A common approximation* is:
+    $$r_\text{real} \approx r_{\text{nominal}} - \pi$$
+    where $r_\text{real}$ is the annualized real rate of return, 
+    $r_{\text{nominal}}$ is the annualized nominal rate of return, 
+    and $\pi$ is the inflation rate over the relevant period.\\
+    \vspace{1em}
+
+    Note that this approximation does not work well for large inflations.   In the case of a very high inflation, it is necessary to calculate the real yield explicitly by adjusting the price series.
+    
+    \vfill
+    \footnotesize
+    \rule{2in}{0.4pt}\\
+    *As long as $\pi$ is small, we can ignore the cross-term because it is close to zero.
+    $$(1 + r_{\text{nominal}}) = (1+r_\text{real})(1 + \pi) = 1 + r_\text{real} + \pi + r_\text{real}*\pi \approx 1 + r_\text{real} + \pi$$
+    
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Inflation \& Real Returns}
+    \framesubtitle{Fisher Equation}
+
+    When used for \textit{expected returns}, this approximation is commonly known as the \textit{Fisher Equation}.\\
+    $$\mathbb{E}[r_\text{real}] \approx \mathbb{E}[r_{\text{nominal}}] - \pi^e$$
+    Where $\pi^e$ is expected inflation.\\
+    \vspace{1em}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Inflation \& Real Returns}
+    \framesubtitle{Fisher Equation}
+
+    The Fisher Equation is most commonly used in the context of bonds, where the expected return is equal to the interest rate (much more on this later).  With a little rearranging, we have:
+    $$i_{\text{nominal}} \approx i_{\text{real}} + \pi^e$$
+    Where $i_{\text{nom}}$ is the nominal interest rate and $i_{\text{real}}$ is the real interest rate. \\
+    
+    Note that \textit{both} nominal bond yields may change in response to a change in inflation.
+
+\end{frame}
+
+\begin{practiceframe}[t]
+  \frametitle{1. Inflation and Real Returns}
+  \subsection{Practice: Fisher Equation}
+
+  \begin{enumerate}
+    \item The Fisher equation tells us that the real interest rate approximately
+    equals the nominal rate minus the inflation rate.   Suppose the inflation 
+    rate increases from 3\% to 5\%.   Does the Fisher equation imply that this 
+    increase will result in a fall in the real interest rate?   Explain.
+    \item Suppose the expected inflation rate rises to 10\%, but the real rate is unchanged.   What happens to the nominal interest rate?
+    \item The Narnian stock market had a rate of return of 45\% last year, but the inflation rate was 30\%. Using the Fisher Equation, what is the estimated real rate of return for investors.   What was the \textit{actual} real rate of return to Narnian investors?
+    \end{enumerate}
+
+\end{practiceframe}
+
+\begin{frame}[t]
+    \frametitle{1. Inflation \& Real Returns}
+    \subsection{Historical Record}
+    \framesubtitle{Historical Record}
+    
+    Realized returns equal the expected returns only when the expectations are exactly correct, which they almost never are.
+    \vspace{1em}
+
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/ch5_3_ust_infl.png}
+
+    \blfootnote{Data Source: Federal Reserve, BLS, FRED}
+
+  \end{frame}
+
+{
+\setbeamertemplate{footline}{}
+\begin{frame}[t]
+    \frametitle{1. Inflation and Real Returns}
+    \framesubtitle{S\&P 500 Total Returns: Nominal and Real}
+    
+    \vspace{-1em}
+    \scriptsize
+        \begin{table}
+        \caption{S\&P 500 Total Returns by Decade, (\% Annualized)}
+        \begin{tabular}{lrrr}
+        \toprule
+        Decade & Return & CPI Inflation & Real Return \\
+        \midrule
+        1870s & 8.42 & -2.56 & 11.48 \\
+        1880s & 6.47 & -2.36 & 8.86 \\
+        1890s & 6.42 & 0.59 & 6.25 \\
+        1900s & 11.16 & 2.52 & 8.63 \\
+        1910s & 5.10 & 6.85 & -1.31 \\
+        1920s & 16.61 & -1.11 & 17.76 \\
+        1930s & 4.48 & -1.96 & 6.52 \\
+        1940s & 9.89 & 5.53 & 4.39 \\
+        1950s & 19.84 & 2.29 & 17.23 \\
+        1960s & 8.35 & 2.58 & 5.71 \\
+        1970s & 6.77 & 7.40 & -0.53 \\
+        1980s & 18.25 & 5.00 & 12.54 \\
+        1990s & 18.61 & 2.85 & 15.26 \\
+        2000s & 0.38 & 2.53 & -2.10 \\
+        2010s & 13.82 & 1.74 & 11.85 \\
+        2020s & 16.16 & 3.86 & 12.05 \\
+        \bottomrule
+        \end{tabular}
+        \end{table}
+
+    \blfootnote{Data Source: Robert Shiller, Ken French.  Monthly data annualized.}
+
+\end{frame}
+}
+
+\begin{frame}[t]
+    \frametitle{1. Inflation \& Real Returns}
+    \framesubtitle{Observations}
+
+    Some observations about real returns.\\
+    \begin{itemize}
+      \item The appropriate price index may vary by investor
+        \begin{itemize}        
+        \item {\footnotesize For example, endowments may face higher price inflation if the price of health care (what they buy) increases faster than CPI.}
+      \end{itemize}
+      \item Often investment goals are expressed in real terms.  
+      \begin{itemize}        
+        \item {\footnotesize For example, "The target return for Harvard's endowed funds is 8\%, which accounts for roughly a 5\% distribution and 3\% growth to maintain purchasing power over time."}
+        \item When they report returns, do they report real returns?
+      \end{itemize}
+      \item Straightforward to measure historical real returns.   Prospective real returns are harder.   Specifically, difficult to measure expected inflation.
+      \begin{itemize}
+        \item {\footnotesize TIPS are very useful.   Will return to TIPS later in the semester}
+      \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{2. Risk-free rates \& Excess Returns}
+    \section{Risk-free Returns and Excess Returns}
+    Another way to evaluate returns is to compare them against an alternative investment.  A natural comparison is the "risk-free rate of return."  
+    
+    \vspace{1em}
+    The \textit{Excess Return} of an investment is simply:
+    $$\text{Excess Return} = \text{Actual Rate of Return} - \text{Risk-Free Rate of Return}$$
+    
+
+    One convention is to use the return on Treasury Bills (T-Bills) as the risk-free rate.  This is appropriate because T-bills have no default risk and returns have very low volatility.\\
+    \vspace{1em}
+
+    
+    \blfootnote{Note that Treasury \textit{bonds} have price risk, 
+    and are therefore not good measures of 'risk-free rates'.  More on this later in the class.}
+    
+
+\end{frame}
+
+\begin{practiceframe}
+    \frametitle{2. Risk-free rates \& Excess Returns}
+    \subsection{Practice: Excess Returns}
+
+\footnotesize
+You invest \$27,000 in a corporate bond selling for \$900 per \$1,000 par value.   Over the coming year, the bond will pay interest of \$75 per \$1,000 par value.   The price of the bond at the end of the year will depend on the level of interest rate prevailing at that time.   You construct the following scenario analysis:
+
+    \begin{table}
+        \centering
+        \begin{tabular}{lcc}
+            \toprule
+             Interest Rates & Probability  & Bond Price \\
+             \midrule
+             Higher & 0.2 & \$850\\
+             Unchanged & 0.5 & 915\\
+             Lower & 0.3 & 985\\
+             \bottomrule
+        \end{tabular}
+    \end{table}
+
+Your alternative investment is a T-bill that yields a sure rate of 5\%.   Calculate the HPR for each scenario, the expected rate of return, and the excess rate of return.   What is the expected excess return of the corporate bond?
+
+\blfootnote{The book defines the expected excess return as the "risk premium".}
+    
+\end{practiceframe}
+
+\begin{frame}[t]
+    \frametitle{2. Risk-free rates \& Excess Returns}
+
+      \centering
+      \includegraphics[width=0.8\textwidth]{figures/ch5_2_fig4.png}
+
+      \blfootnote{Data Source: Federal Reserve}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{2. Risk-free rates \& Excess Returns}
+    \framesubtitle{A few words of caution}
+
+    In the discussion about inflation we compared a price series with the CPI.  
+    In contrast, here we compare returns of the risky asset with returns on the 
+    risk-free asset.\\
+    \vspace{1em}
+
+    T-Bill are typically quoted with annualized rates, which need to be adjusted for the 
+    appropriate period:
+    \begin{itemize}
+      \item The 3m return: $(1+\text{T-Bill Rate})^\frac{1}{4}-1$, 
+      \item The 1m return: $(1+ \text{T-Bill Rate})^\frac{1}{12}-1$\\
+    \end{itemize}
+
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{2. Risk-free rates \& Excess Returns}
+    \framesubtitle{Computing Excess Returns}
+
+    In order to calculate the excess monthly return for an asset:
+    \begin{enumerate}
+      \item Calculate the monthly return for the risk-free asset (T-Bills)
+      \begin{itemize}
+        \item Be careful to adjust any annualized rates, as discussed on the previous slide, to get the monthly return.
+      \end{itemize}
+      \item Create the monthly total return for the risky asset 
+        \begin{itemize}
+        \item Remember to include income
+      \end{itemize}
+      \item For each period, subtract the risk-free return from the return for the risky asset to get the "excess return" of the risky asset.\\
+
+
+    \end{enumerate}
+    
+\end{frame}
+
+{
+\setbeamertemplate{footline}{}
+\begin{frame}[t]
+    \frametitle{2. Risk-free rates \& Excess Returns}
+    \framesubtitle{S\&P 500 Total Returns: Nominal and Real}
+    
+    \vspace{-1em}
+    \scriptsize
+    \begin{table}
+        \caption{S\&P 500 Total Returns by Decade, (\% Annualized)}
+        \begin{tabular}{lrrr}
+        \toprule
+        Decade & Return & Risk Free Return & Excess Return \\
+        \midrule
+        1930s & 4.48 & 0.55 & 3.91 \\
+        1940s & 9.89 & 0.41 & 9.44 \\
+        1950s & 19.84 & 1.87 & 17.67 \\
+        1960s & 8.35 & 3.88 & 4.32 \\
+        1970s & 6.77 & 6.31 & 0.43 \\
+        1980s & 18.25 & 8.89 & 8.65 \\
+        1990s & 18.61 & 4.93 & 13.09 \\
+        2000s & 0.38 & 2.75 & -2.31 \\
+        2010s & 13.82 & 0.51 & 13.25 \\
+        2020s & 16.16 & 2.72 & 13.14 \\
+        \bottomrule
+        \end{tabular}
+        \end{table}
+
+    \blfootnote{Data Source: Robert Shiller, Ken French.  Monthly data annualized.}
+
+\end{frame}
+}
+
+\begin{frame}[t]
+  \frametitle{2. Risk-free rates \& Excess Returns}
+  \framesubtitle{Sharpe Ratio}
+
+  The \textbf{Sharpe Ratio} is defined as:
+  $$\frac{E[r] - r_f}{\sigma}$$
+  Where $E[r] - r_f$ is the \textit{excess} return of the asset and $\sigma$ is the standard deviation.\\
+  \vspace{1em}
+  We will see the Sharpe Ratio used in many different contexts in the coming weeks.
+
+\end{frame}
+
+  \begin{frame}[t]
+  \frametitle{2. Risk-free rates \& Excess Returns}
+  \framesubtitle{Sharpe Ratio, cont'd}
+
+  From 2004 to 2025, the Sharpe Ratio of the S\&P 500 has been:
+
+  \begin{table}
+        \caption{S\&P 500 Sharpe Ratio Statistics: 2004-2025}
+      \begin{tabular}{lcc}
+      \toprule
+      Statistic & Value & Percentage \\
+      \midrule
+      Mean Excess Return (Annualized) & 0.086 & 8.6\% \\
+      Standard Deviation (Annualized) & 0.124 & 12.4\% \\
+      Sharpe Ratio & 0.692 & -- \\
+      \bottomrule
+      \end{tabular}
+  \end{table}
+
+\end{frame}
+
+{
+\setbeamertemplate{footline}{}
+\begin{frame}[t]
+    \frametitle{2. Risk-free rates \& Excess Returns}
+    \framesubtitle{Sharpe Ratio}
+    
+    \vspace{-1em}
+    \scriptsize
+\begin{table}
+\caption{S\&P 500 Total Returns by Decade, (\% Annualized)}
+\begin{tabular}{lrrr}
+\toprule
+Decade & Excess Return & Standard Deviation & Sharpe Ratio \\
+\midrule
+1930s & 3.91 & 30.63 & 0.13 \\
+1940s & 9.44 & 13.23 & 0.71 \\
+1950s & 17.67 & 10.08 & 1.75 \\
+1960s & 4.32 & 10.31 & 0.42 \\
+1970s & 0.43 & 13.23 & 0.03 \\
+1980s & 8.65 & 12.98 & 0.67 \\
+1990s & 13.09 & 10.45 & 1.25 \\
+2000s & -2.31 & 14.68 & -0.16 \\
+2010s & 13.25 & 9.55 & 1.39 \\
+2020s & 13.14 & 13.96 & 0.94 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+    \blfootnote{Data Source: Robert Shiller, Ken French.  Monthly data annualized.}
+
+\end{frame}
+
+\begin{frame}[t]
+  \frametitle{3. Index Returns \& Excess Returns}
+
+    Another natural comparison is an index.  An index is usually a collection of financial assets with weights determined in an objective way (usually by market value).   Most active money managers are evaluated relative to an index.  
+    
+    \vspace{1em}
+    Common indices include:
+    \begin{itemize}
+    \item S\&P 500
+    \item Russell 2000
+    \item MSCI EM Stocks
+    \item Bloomberg U.S. Aggregate Bond Index
+    \item Bloomberg U.S. Corporate Bond Index
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+  \frametitle{3. Index Returns \& Excess Returns}
+  \section{Index Returns}
+  \framesubtitle{}
+
+  PIMCO's Total Return Fund (PTTRX) is a \$40bn active bond fund that is benchmarked to the Bloomberg U.S. Aggregate Index.\\
+  \vspace{0.5em}
+  \centering
+  \includegraphics[width=0.6\textwidth]{figures/ch5_3_pttrx.png}
+
+\end{frame}
+
+\begin{frame}[t]
+  \frametitle{3. Index Returns \& Excess Returns}
+  \framesubtitle{}
+
+  Capital Group's American Growth Fund (AGTHX) is a \$300bn active equity fund that has a growth style but is benchmarked to the S\&P 500 Index.\\
+  \vspace{0.5em}
+  \centering
+  \includegraphics[width=0.6\textwidth]{figures/ch5_3_agthx.png}
+
+\end{frame}
+
+\begin{frame}[t]
+  \frametitle{3. Index Returns \& Excess Returns}
+  \framesubtitle{The Information Ratio}
+
+  The \textbf{Information Ratio} is defined as
+  $$\frac{E[r - r_{index}]}{\sigma_{active}}$$
+  Where $E[r - r_{index}]$ is the \textit{excess} return of the portfolio, measured against an appropriate index, and $\sigma_{active}$ is the standard deviation of the excess returns.
+  The standard deviation of active returns is often referred to as the \textit{tracking error} of the portfolio.\\
+  \vspace{1em}
+  This is very similar to the Sharpe Ratio.   The key difference is that here excess returns are calculated against an index, rather than against the risk-free rate.
+
+\end{frame}
+
+\begin{excelframe}[t]
+    \frametitle{4. Excel}
+    \framesubtitle{Some basic commands}
+
+    vlookup(): Used to match data from different tabs\\
+    \vspace{1em}
+
+    isna(): Tell Excel how to treat missing values\\
+    \vspace{1em}
+
+    \$: Used to 'freeze' the cell row or column
+    \vspace{1em}
+
+    Excel dates: can change the format
+    \vspace{1em}
+
+    Charts: mostly use line chart in this class
+    \vspace{1em}
+
+\end{excelframe}
+
+\begin{excelframe}[t]
+  \frametitle{4. Excel}
+  \framesubtitle{Pivot Tables}
+
+    \begin{itemize}
+      \item Insert: Pivot Table (I prefer separate sheet)
+      \item Drag Fields to the Rows, Columns, Values
+      \item If applicable, set the filter on the upper left of the table
+      \item Adjust the values using "Field Settings"
+    \end{itemize}
+
+\end{excelframe}
+
+\begin{excelframe}[t]
+  \frametitle{4. Excel}
+  \framesubtitle{Pivot Tables}
+
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/ch5_3_pivot.png}
+
+\end{excelframe}
+
+
+
+\end{document}
+
+
+
+\begin{practiceframe}[t]
+  \frametitle{5. Practice Problems}
+  \framesubtitle{Review: Measures of Return}
+
+      \vspace{-1em}
+    \scriptsize
+    \begin{table}
+    \caption{S\&P 500 Total Returns by Decade, (\% Annualized)}
+    \begin{tabular}{lrrrrrr}
+    \toprule
+    Decade & Return & Geo Mean & CPI & Real Return & Risk Free & Excess Return \\
+    \midrule
+    1870s & 8.11 & 7.46 & -2.59 & 10.92 & NaN & NaN \\
+    1880s & 6.29 & 5.83 & -2.38 & 8.52 & NaN & NaN \\
+    1890s & 6.24 & 5.55 & 0.58 & 6.08 & NaN & NaN \\
+    1900s & 10.62 & 9.82 & 2.49 & 8.30 & NaN & NaN \\
+    1910s & 4.99 & 4.44 & 6.65 & -1.31 & NaN & NaN \\
+    1920s & 15.46 & 14.25 & -1.11 & 16.46 & 3.66 & 13.95 \\
+    1930s & 4.39 & 0.03 & -1.98 & 6.33 & 0.55 & 5.46 \\
+    1940s & 9.47 & 8.58 & 5.39 & 4.30 & 0.41 & 9.92 \\
+    1950s & 18.24 & 17.74 & 2.27 & 16.01 & 1.86 & 15.72 \\
+    1960s & 8.05 & 7.51 & 2.55 & 5.57 & 3.81 & 4.94 \\
+    1970s & 6.56 & 5.69 & 7.16 & -0.53 & 6.14 & 1.18 \\
+    1980s & 16.88 & 16.04 & 4.89 & 11.87 & 8.55 & 8.56 \\
+    1990s & 17.19 & 16.66 & 2.81 & 14.29 & 4.82 & 12.79 \\
+    2000s & 0.38 & -0.73 & 2.50 & -2.12 & 2.72 & -1.70 \\
+    2010s & 13.02 & 12.56 & 1.73 & 11.25 & 0.51 & 13.13 \\
+    2020s & 13.72 & 12.11 & 4.08 & 9.55 & 2.48 & 10.72 \\
+    \bottomrule
+    \end{tabular}
+    \end{table}
+
+    \blfootnote{Data Source: Robert Shiller, Ken French.  Monthly data annualized.}
+
+  \end{practiceframe}
+
+
+
+
+\end{document}

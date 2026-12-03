@@ -1,0 +1,666 @@
+\documentclass{beamer}
+
+\newcommand{\week}{Options 1}
+
+\title{Options}
+\subtitle{Reference: Bodie et al, Ch 20}
+\author{Econ 457}
+\date{\week}
+
+% Reference the shared preamble
+\input{preamble}
+
+% Set the footer -- change 
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \vspace{2ex}
+  \hbox{%
+    % Left box: Econ 457
+    \begin{beamercolorbox}[wd=.4\paperwidth,ht=2.5ex,dp=1ex,left]{author in head/foot}%
+      \hspace{1em}Econ 457
+    \end{beamercolorbox}%
+    % Middle box: Week
+    \begin{beamercolorbox}[wd=.2\paperwidth,ht=2.5ex,dp=1ex,center]{date in head/foot}%
+      \centering\week
+    \end{beamercolorbox}%
+    % Right box: Slide numbers
+    \begin{beamercolorbox}[wd=.4\paperwidth,ht=2.5ex,dp=1ex,center]{date in head/foot}%
+      \hfill\insertframenumber{} 
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}
+    \frametitle{Outline}
+
+    \begin{enumerate}
+        \item Put and Call Options
+        \item Options v. Stock Investments
+        \item Common Option Strategies
+        \item Other Options
+    \end{enumerate}
+
+\end{frame}
+
+
+\begin{frame}[t]
+    \frametitle{1. Put and Call Options}
+    \framesubtitle{Definitions}
+    \section{Put and Call Options}
+
+    \textbf{Call Option}
+    \begin{itemize}
+        \item Gives its holder the right to \textbf{buy} an security 
+        at a specified price on or before some expiration date.
+        \item Holder will exercise only if the price of the security 
+        is \textbf{above} the specified price.
+    \end{itemize}
+    \vspace{2em}
+    
+    \textit{Example}: Say you need to buy a new iPhone one year from now. You are worried the price of iPhones may spike. If you buy a call option, you can buy an iPhone in one year (expiry) at a specified price (strike), regardless of what the market price is at that time.
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Put and Call Options}
+    \framesubtitle{Definitions}
+
+    \textbf{Put Option}
+    \begin{itemize}
+        \item Gives its holder the right to \textbf{sell} an security 
+        at a specified price on or before some expiration date.
+        \item Holder will exercise only if the price of the security 
+        is \textbf{below} the specified price.
+    \end{itemize}
+    \vspace{2em}
+
+    \textit{Example:} Let's say you are planning to sell your house in a year. But you are worried the price may fall. If you buy a put option, you can sell your house in one year (expiry) at a specified price (strike), regardless of what the price is at that time.
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Put and Call Options}
+    \framesubtitle{Standard Notation}
+
+    \textbf{Standard Notation:}
+    \begin{itemize}
+        \item \textbf{Strike Price (K):} The price at which the option can be exercised
+        \item \textbf{Current Price (S):} Current market price of the underlying security
+        \item \textbf{Expiration Date (T):} Last date the option can be exercised
+        \item \textbf{Time to Expiration ($\tau$):} Time remaining until expiration ($\tau = T - t$)
+        \item \textbf{Premium (C, P):} Price paid to purchase the option
+        \begin{itemize}
+            \item $C$ = Call option premium
+            \item $P$ = Put option premium
+        \end{itemize}
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Put and Call Options}
+    \framesubtitle{Terminology}
+
+    At the current price, an option is said to be...
+    \begin{itemize}
+        \item \textit{In the money} when exercising the option 
+        would produce a positive cash flow
+        \begin{itemize} 
+            \item For a call option, security price is \textit{above} 
+            the exercise price ($S-K>0$)
+            \item For a put option, security price is \textit{below} 
+            the exercise price. ($S-K<0$)
+        \end{itemize}
+        \item \textit{Out of the money} when exercising the option 
+        would produce a negative cash flow
+        \item \textit{At the money} the current price is equal to the 
+        exercise price.
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Put and Call Options}
+    \framesubtitle{Call Options}
+
+    The value of a \textbf{call} option at expiration equals:
+    
+    \vspace{1em}
+    
+    $$\text{Call Payoff} = \begin{cases} 
+    S_T - K - C& \text{if } S_T > K \\
+    -C & \text{if } S_T \leq K 
+    \end{cases}$$
+    
+    \vspace{1em}
+    
+    \textbf{Alternatively written as:}
+    $$\text{Call Payoff} = \max(S_T - K, 0) - C$$
+    
+    \vspace{1em}
+    
+    \textbf{Where:}
+    \begin{itemize}
+        \item $S_T$ = Stock price at expiration
+        \item $K$ = Strike (exercise) price
+        \item $C$ is the price paid for the call option
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Put and Call Options}
+    \framesubtitle{Call Options}
+
+    \centering
+    \includegraphics[width=\textwidth]{figures/ch20_1_buy_call.png}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Put and Call Options}
+    \framesubtitle{Call Options}
+
+    Selling an option is sometimes referred to as 'writting' an 
+    option.\\
+    \vspace{1em}
+    The payoff at expire for the seller of an option is the 
+    inverse of the payoff for the buyer of an option.\\
+    \vspace{1em}
+    The value of a \textbf{writing a call} option at expiration equals:
+    
+    \vspace{1em}
+    
+    $$\text{Call Writing Payoff} = \begin{cases} 
+    -(S_T - K) + C& \text{if } S_T > K \\
+    +C & \text{if } S_T \leq K 
+    \end{cases}$$
+    With the standard notation for $S_T$, $K$, and $C$
+    
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Put and Call Options}
+    \framesubtitle{Call Options}
+
+    \centering
+    \includegraphics[width=\textwidth]{figures/ch20_1_sell_call.png}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Put and Call Options}
+    \framesubtitle{Put Options}
+
+    The value of a \textbf{put} option at expiration equals:
+    
+    \vspace{1em}
+    
+    $$\text{Put Payoff} = \begin{cases} 
+    -P& \text{if } S_T > K \\
+    (K-S_T) - P & \text{if } S_T \leq K 
+    \end{cases}$$
+    
+    \vspace{1em}
+    
+    \textbf{Alternatively written as:}
+    $$\text{Put Payoff} = \max((K-S_T),0) - P$$
+    
+    \vspace{1em}
+    
+    Where $S_T$ = Stock price at expiration, 
+    $K$ = Strike (exercise) price, and $P$ is 
+    the price paid for the put option
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Put and Call Options}
+    \framesubtitle{Put Options}
+
+    \centering
+    \includegraphics[width=\textwidth]{figures/ch20_1_buy_put.png}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Put and Call Options}
+    \framesubtitle{Put Options}
+
+    The value of a \textbf{writing a put} option at expiration equals:
+    
+    $$\text{Put Writing Payoff} = \begin{cases} 
+    P & \text{if } S_T > K \\
+    -(K-S_T) + P & \text{if } S_T \leq K 
+    \end{cases}$$
+    With the standard notation for $S_T$, $K$, and $P$
+    
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Put and Call Options}
+    \framesubtitle{Put Options}
+
+    \centering
+    \includegraphics[width=\textwidth]{figures/ch20_1_sell_put.png}
+
+\end{frame}
+
+\begin{practiceframe}[t]
+    \frametitle{1. Put and Call Options}
+    \framesubtitle{Practice}
+
+    Consider the following
+    \footnotesize
+    \begin{table}
+        \caption{MSFT Call and Put Prices, underlying = 295.71}
+        \begin{tabular}{c|ccc}
+        
+        \toprule
+        Expiration & Strike & Call & Put \\
+        \midrule
+        1-Oct-2021 & 290 & 9.43 & 3.63 \\
+        1-Oct-2021 & 300 & 3.60 & 7.82 \\
+        1-Oct-2021 & 310 & 1.08 & 15.28 \\
+         &&&\\
+         17-Dec-2021 & 290 & 17.25 & 11.72 \\
+         17-Dec-2021 & 300 & 11.75 & 16.25 \\
+         17-Dec-2021 & 310 & 7.62 & 22.05 \\
+          \bottomrule
+        \midrule
+        
+        \end{tabular}
+    \end{table}
+
+\end{practiceframe}
+
+\begin{practiceframe}[t]
+    \frametitle{1. Put and Call Options}
+    \framesubtitle{Practice}
+
+    \begin{enumerate}
+        \item Consider the call and option prices from the previous slide. What will be the proceeds and net profits to an investors who purchases the Dec expiration MSFT calls with exercise price of \$300 if the stock price at expiration is \$315? What is the stock price is \$285?
+        \item Now answer part (a) for an investor who purchases the December expiration put option with exercise price of \$300.
+        \item Why might one characterize both buying calls and writing puts as "bullish" strategies?  What is the difference between them?
+        \item Why might one characterize both buying puts and writing calls as "bearish" strategies? What is the difference between them?
+
+    \end{enumerate}
+
+\end{practiceframe}
+
+\begin{frame}[t]
+    \frametitle{2. Options v. Stock Investments}
+    \framesubtitle{}
+    \section{Options v. Stock Investments}
+
+    When would you purchase a call option rather than buy shares of stock directly?
+
+    Example:
+    \begin{itemize}
+        \item Suppose you think a stock, currently selling for \$100, will appreciate
+        \item A 1-year maturity call option with an exercise price of \$100 currently 
+        sells for \$10 and the interest rate is 3\%
+        \item You have \$10,000 to invest
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{2. Options v. Stock Investments}
+    \framesubtitle{}
+
+    Strategies:
+    \begin{enumerate}
+        \item[A. ] Invest entirely in stock
+        \begin{itemize}
+            \item Buy 100 shares, each selling for \$100
+        \end{itemize}
+
+        \item[B. ] Invest entirely in at-the-money- call options
+        \begin{itemize}
+            \item Buy 1,000 calls, each selling for \$10
+        \end{itemize}
+        
+        \item[C. ] Invest in call options and T-Bills
+        \begin{itemize}
+            \item Buy 100 call options, paying a total of \$1,000
+            \item Invest your remaining \$9,000 in 1-year T-Bills to earn 3\% interest
+        \end{itemize}
+        
+    \end{enumerate}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{2. Options v. Stock Investments}
+    \framesubtitle{}
+
+    \footnotesize
+        \begin{table}[h]
+        \centering
+        \caption{Portfolio Value by Portfolio Strategy}
+        \begin{tabular}{p{3cm}|cccccc}
+        \toprule
+        & \multicolumn{6}{c}{\textbf{Stock Price}} \\
+        \textbf{Portfolio} & \textbf{\$95} & \textbf{\$100} & \textbf{\$105} & \textbf{\$110} & \textbf{\$115} & \textbf{\$120} \\
+        \midrule
+        Portfolio A: All stock & \$9.5k & \$10k & \$10.5k & \$11k & \$11.5k & \$12k \\
+        Portfolio B: All options & -10k & -10k & -5k & 0 & 5k & 20k \\
+        Portfolio C: Call + T-bills & 9.27k & 9.27k & 9.77k & 10.27k & 10.77k & 11.27k \\
+        \bottomrule
+        \end{tabular}
+        \end{table}
+
+        Note: Also remember t
+    
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{2. Options v. Stock Investments}
+    \framesubtitle{}
+
+    \footnotesize
+    \begin{table}[h]
+    \centering
+    \caption{Rate of Return by Portfolio Strategy}
+        \begin{tabular}{p{3cm}|cccccc}
+        \toprule
+        & \multicolumn{6}{c}{\textbf{Stock Price}} \\
+        \textbf{Portfolio} & \textbf{\$95} & \textbf{\$100} & \textbf{\$105} & \textbf{\$110} & \textbf{\$115} & \textbf{\$120} \\
+    \midrule
+    Portfolio A: All stock & -5\% & 0\% & 5\% & 10\% & 15\% & 20\% \\
+    Portfolio B: All options & -100\% & -100\% & -50\% & 0.0\% & 50\% & 100\% \\
+    Portfolio C: Call + T-bills & -7.3\% & -7.3\% & -2.3\% & 2.7\% & 7.7\% & 12.7\% \\
+    \bottomrule
+    \end{tabular}
+    \end{table}
+        
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Common Option Strategies}
+    \framesubtitle{}
+    \section{Common Option Strategies}
+
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/ch20_option_strategies.png}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Common Option Strategies}
+    \framesubtitle{}
+
+    Options provide \textbf{leverage}.  Portfolio B, which
+    gets its exposure through options, 
+    performs more than proportionally to changes in the stock price.  
+    This can mean large upside, but it can also result in losing 
+    all the investment.\\
+    \vspace{1em}
+    Options can also provide \textbf{insurance}.   Portfolio C, which 
+    has options and T-bills, can never lose more than 9.2\% (limited downside). 
+    However, some return is necessarily sacrificed for the insurance.   Portfolio 
+    C underperforms an all stock portfolio when the stock rises.
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Common Option Strategies}
+    \framesubtitle{}
+
+    Five common option strategies:
+    \begin{enumerate}
+        \item Selling a Covered Call
+        \item Buying a Protective Put
+        \item Call or put spreads
+        \item Straddle
+        \item Strangle
+    \end{enumerate}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Common Option Strategies}
+    \framesubtitle{Selling a Covered Call}
+
+    Selling a covered call:
+    \begin{itemize}
+        \item Own the underlying security
+        \item Sell a call
+    \end{itemize}
+
+    Considerations:
+    \begin{itemize}
+        \item Typically the call strike is out of the money at time of sale.
+        \item Income from $C$ improves returns around and below strike price
+        \item Returns are capped (sell away large gains)
+        \item Loss unlimited, although slighty better than outright long, due to $C$
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Common Option Strategies}
+    \framesubtitle{Selling a Covered Call}
+
+    Payoff at Expiry from \textbf{Selling a Covered Call}\\
+    \vspace{1em}
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/ch20_1_cvd_call.png}
+
+\end{frame}
+
+
+\begin{frame}[t]
+    \frametitle{3. Common Option Strategies}
+    \framesubtitle{Buying a Protective Put}
+
+    Buying a protective put:
+    \begin{itemize}
+        \item Own the underlying security
+        \item Buy a put
+    \end{itemize}
+
+    Considerations:
+    \begin{itemize}
+        \item Typically the put strike is out of the money at time of purchase.
+        \item Cost of $P$ detracts from returns around and below strike price
+        \item Losses are limited (bought insurance against large losses)
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Common Option Strategies}
+    \framesubtitle{Buying a Protective Put}
+
+    Payoff at Expiry from \textbf{Buying a Protective Put}\\
+    \vspace{1em}
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/ch20_1_prot_put.png}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Common Option Strategies}
+    \framesubtitle{Call or Put Spreads}
+
+    Buying a Call Spread:
+    \begin{itemize}
+        \item Buy an out of the money call: $K_1 = S_0 + x_1$
+        \item Sell a call further out of the money $K_2 = S_0 + x_2$
+        \item Selling the second call reduces the cost: $C_1 - C_2 < C_1$
+    \end{itemize}
+
+    Considerations:
+    \begin{itemize}
+        \item Purchasing options can be expensive, spreads are less expensive.
+        \item Often executed as a 1x2: Buy one option, sell two options
+        \item Losses are limited (bought insurance against large losses)
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Common Option Strategies}
+    \framesubtitle{Call Spread (1x1)}
+
+    Payoff at Expiry from \textbf{Call Spread (1x1)}\\
+    \vspace{1em}
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/ch20_1_call_spreadx1.png}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Common Option Strategies}
+    \framesubtitle{Call Spread (1x2)}
+
+    Payoff at Expiry from \textbf{Call Spread (1x2)}\\
+    \vspace{1em}
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/ch20_1_call_spreadx2.png}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Common Option Strategies}
+    \framesubtitle{Straddles}
+
+    Buying a Straddle:
+    \begin{itemize}
+        \item Buy a call option at the money: $K = S_0$
+        \item Buy a put option at the money: $K = S_0$ (same strike price)
+        \item Both options have the same expiration date
+        \item Total cost: $C + P$
+    \end{itemize}
+
+    Considerations:
+    \begin{itemize}
+        \item Profits from large price movements in either direction
+        \item Expensive strategy due to purchasing two at-the-money options
+        \item Requires significant price movement to overcome premium costs
+        \item Maximum loss is limited to total premiums paid ($C + P$)
+        \item Used when expecting high volatility but uncertain about direction
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Common Option Strategies}
+    \framesubtitle{Buy Straddle}
+
+    Payoff at Expiry from \textbf{Buy Straddle}\\
+    \vspace{1em}
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/ch20_1_buy_straddle.png}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Common Option Strategies}
+    \framesubtitle{Sell Straddle}
+
+    Payoff at Expiry from \textbf{Sell Straddle}\\
+    \vspace{1em}
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/ch20_1_sell_straddle.png}
+
+\end{frame}
+
+
+\begin{frame}[t]
+    \frametitle{3. Common Option Strategies}
+    \framesubtitle{Strangle}
+
+    Buying a Strangle:
+    \begin{itemize}
+        \item Similar to Straddle, but separate the strikes -- move the put strike down sligthly 
+        and the call strike up slightly
+    \end{itemize}
+
+    Considerations:
+    \begin{itemize}
+        \item Similar to straddle -- profit from large price moves in either direction
+        \item Less expensive than a straddle (because strikes are out of the money, premium is 
+        lower)
+        \item Need a large move to profit
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Common Option Strategies}
+    \framesubtitle{Buy Strangle}
+
+    Payoff at Expiry from \textbf{Buy Strangle}\\
+    \vspace{1em}
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/ch20_1_buy_strangle.png}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{3. Common Option Strategies}
+    \framesubtitle{Sell Strangle}
+
+    Payoff at Expiry from \textbf{Sell Strangle}\\
+    \vspace{1em}
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/ch20_1_sell_strangle.png}
+
+\end{frame}
+
+\begin{practiceframe}[t]
+    \frametitle{3. Common Option Strategies}
+    \subsection{Practice}
+    \framesubtitle{Practice}
+
+    \begin{enumerate}
+        \item What are the trade-offs facing an investor who is considering buying a put option on an existing portfolio?
+        \item What are the trade-offs facing an investor who is considering writing a call option on an existing portfolio?
+        \item You expect that a stock will break out of its recent range.   You don't know which direction. 
+        What is a simple options strategy to position for your view?   Assuming that at-the-money puts and calls both 
+        cost \$1, how much does the stock need to move in order for your strategy to be profitable.
+        \item In what ways is owning a corporate bond similar to selling a put option?
+
+    \end{enumerate}
+
+\end{practiceframe}
+
+\begin{practiceframe}[t]
+    \frametitle{3. Common Option Strategies}
+    \framesubtitle{Practice}
+
+    \begin{enumerate}
+     \setcounter{enumi}{4}
+        \item You sell a call option with $X=50$ and buy a call option with $X=60$.   The options are on the same 
+        stock and have the same expiration.   One of the calls sells for \$3 and the other sells for \$9.   Draw the 
+        payoff graph for this strategy at option expiration.   What is the breakeven point for this strategy?   Is the investor 
+        bullish or bearish on the stock?
+        \item An investor purchases a stock fo \$28 and a put for \$0.50 with a strike price of \$35.   The 
+        investor also sells a call for \$0.50 with a strike price of \$40.   What are the maximum possible profit 
+        and loss for this position?  Draw the profit and loss diagram for this strategy as a function of the stock 
+        price at expiration.
+    \end{enumerate}
+
+\end{practiceframe}
+
+\begin{practiceframe}[t]
+    \frametitle{3. Common Option Strategies}
+    \framesubtitle{Practice}
+
+    \begin{enumerate}
+         \setcounter{enumi}{6}
+        \item A collar is a combination of (1) owning the underlying security, (2) purchasing out of the money put options and (3) selling out of the money call option. Graph the payoff diagram at time of expiration for a collar. 
+         
+    \end{enumerate}
+
+\end{frame}
+
+\end{document}

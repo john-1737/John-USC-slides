@@ -1,0 +1,371 @@
+\documentclass{beamer}
+
+\newcommand{\week}{Capital Allocation - 2}
+
+\title{Capital Allocation}
+\subtitle{Reference: Bodie et al, Ch 6}
+\author{Econ 457}
+\date{\week}
+
+% Reference the shared preamble
+\input{preamble}
+
+% Set the footer -- change 
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \vspace{2ex}
+  \hbox{%
+    % Left box: Econ 457
+    \begin{beamercolorbox}[wd=.4\paperwidth,ht=2.5ex,dp=1ex,left]{author in head/foot}%
+      \hspace{1em}Econ 457
+    \end{beamercolorbox}%
+    % Middle box: Week
+    \begin{beamercolorbox}[wd=.2\paperwidth,ht=2.5ex,dp=1ex,center]{date in head/foot}%
+      \centering\week
+    \end{beamercolorbox}%
+    % Right box: Slide numbers
+    \begin{beamercolorbox}[wd=.4\paperwidth,ht=2.5ex,dp=1ex,center]{date in head/foot}%
+      \hfill\insertframenumber{} 
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}
+    \frametitle{Outline}
+
+    \begin{enumerate}
+        \item Constrained Maximization
+        \item Maximization and Capital Allocation
+        \item Capital Allocation - Practice
+        \item Extending the CAL: Leverage
+        \item Margin Calls
+        \item Excel
+    \end{enumerate}
+\end{frame}
+
+\begin{foundframe}
+    \frametitle{1. Maximization}
+    \section{Maximization}
+    \framesubtitle{}    
+
+    Maximization is a standard problem from calculus that involves finding the highest value of a function.
+    \vspace{1em}
+
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/ch6_max_EXAMPLE.png}
+
+    
+\end{foundframe}
+
+\begin{foundframe}
+    \frametitle{1. Maximization}
+    \framesubtitle{Adding a Constraint}    
+
+    Constrained maximization problems involve finding the highest value of a function, subject to some constraint.
+    \vspace{1em}
+
+    Procedure 1: Tangency / Equate Slopes
+    \begin{enumerate}
+    \item Find the slope of the function being optimized and the slope of the constraint
+    \item Set the slopes equal 
+    \item Solve
+    \end{enumerate}
+
+\end{foundframe}
+
+\begin{foundframe}
+    \frametitle{1. Maximization}
+    \framesubtitle{Power Rule from Calculus}    
+
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/ch6_max_EXAMPLE_2.png}
+
+\end{foundframe}
+
+\begin{foundframe}
+    \frametitle{1. Maximization}
+    \framesubtitle{Adding a Constraint}    
+
+    Procedure 2: Substitution
+    \begin{enumerate}
+    \item Substitute the constraint into the original function, hopefully there is only one variable left
+    \item Find the slope of the resulting function 
+    \item Set the slope equal to zero
+    \item Solve
+    \end{enumerate}
+
+\end{foundframe}
+
+\begin{foundframe}
+    \frametitle{1. Maximization}
+    \framesubtitle{Calculus}    
+
+    First derivative of function with an exponent:
+    $$\frac{d}{dx}(x^n) = nx^{n-1}$$
+
+    For example:
+    $$\frac{d}{dx}(x^2) = 2x$$
+
+\end{foundframe}
+
+\begin{frame}[t]
+    \frametitle{2. Maximization and Capital Allocation}
+    \section{Maximization and Capital Allocation}
+    \framesubtitle{Set-up}
+
+    From previous lecture slides:
+    \begin{itemize}
+    \item Construct a portfolio with cash and a risky asset
+    \item The weight of the risky asset is $w$, the weight of cash is $(1-w)$
+    \item The expected return of your portfolio is $E[r_p] = wr_{risky} + (1-w)r_f$.   
+    \item The standard deviation of your portfolio is $\sigma_p = w\sigma_{risky}$.   
+    \vspace{1em}
+    \end{itemize}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{2. Maximization and Capital Allocation}
+    \framesubtitle{Maximization}
+
+    Finding the optimal portfolio is now a maximization problem.   The investor needs to choose $w$ so that they get the highest utility from their portfolio.
+    \vspace{1em}
+    The mathematical way to write that is:
+    $$\max_{w} \quad U = E[r_p] - 0.5 \cdot A \cdot \sigma_p^2$$
+    
+    Subject to:
+    $$E[r_p] = w \cdot E[r_{\text{risky}}] + (1-w) \cdot r_f$$
+    $$\sigma_p^2 = w^2 \cdot \sigma_{\text{risky}}^2$$
+    
+    where $w$ is the weight in the risky asset.
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{2. Maximization and Capital Allocation}
+    \framesubtitle{Maximization}
+
+    In order to maximize, use Procedure 2: Substitution, as described above.   Substitute the expressions for $E[r_p]$ and $\sigma_p$, then you'll have an equation with a single variable of interest ($w$).   To solve, take the first derivative with respect to $w$:
+
+    \begin{align*}
+    \frac{dU}{dw} &= w \cdot E[r_{\text{risky}}] + (1-w) \cdot r_f - 0.5 A \cdot w^2 \cdot \sigma_{\text{risky}}^2\\
+    &= 0
+    \end{align*}
+    
+    Use the Power Rule and the rearrange to solve for $w$:
+    $$w^* = \frac{E[r_{\text{risky}}] - r_f}{A \cdot \sigma_{\text{risky}}^2}$$
+    \blfootnote{Be careful: the denominator is \textit{not} the Sharpe Ratio.   It has a $\sigma^2$ and also the cofficient $A$.}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{2. Maximization and Capital Allocation}
+    \framesubtitle{}
+
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/ch6_max_w.png}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{2. Maximization and Capital Allocation}
+    \framesubtitle{}
+
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/ch6_1_opt.png}
+
+\end{frame}
+
+
+\begin{practiceframe}[t]
+    \frametitle{3. Capital Allocation - Practice}
+    \section{Capital Allocation - Practice}
+
+    \vspace{-1em}
+    You manage a risky portfolio with expected rate of return of 12\% and a standard deviation of 28\%.  The T-Bill rate is 2\%.
+    \begin{enumerate}
+        \item Your client chooses to invest 70\% of a portfolio in your fund and 30\% in a risk-free money 
+        market fund.   What are the expected return and standard deviation on her portfolio?
+        \item What is the reward-to-volatility (Sharpe) ratio of her portfolio?   Of your risky portfolio?   (Hint: draw the CAL, what is the slope?  Where is your client's portfolio?)
+        \item Suppose your client instead chooses to invest a proportion $y$ that maximizes the expected return, 
+        subject to the constraint that the complete portfolio standard deviation will not exceed 12\%.   What is in the invested proportion $y$?   What is the 
+        expected return?
+        \item Your client's degree of risk aversion is $A = 3.5$.   What proportion $y$ should they invest in your fund?
+    \end{enumerate}
+
+\end{practiceframe}
+
+\begin{practiceframe}[t]
+    \frametitle{3. Capital Allocation - Practice}
+
+    \vspace{-1em}
+    Consider a risky portfolio with $\mathbb{E}[r_p]=8\%$ and $\sigma_p=15\%$.   The risk free rate is 2\%.
+    \begin{enumerate}
+    \setcounter{enumi}{4}
+        \item Your client wants to invest a proportion of her budget in this fund to get a rate of return on her overall portfolio of 5\%.   What proportion of her total portfolio should she invest in the risky fund?
+        \item What will the standard deviation be on her total portfolio?
+        \item Another client wants the highest return possible, subject to the constraint that you 
+        limit the standard deviation to be no more than 12\%.   Assuming the clients have the same utility functions, apart from the parameter $A$, which client is more risk averse?
+    \end{enumerate}
+
+\end{practiceframe}
+
+
+\begin{frame}[t]
+    \frametitle{4. Extending the CAL: Leverage}
+    \section{Extending the CAL: Leverage}
+    \framesubtitle{Risk Lovers}
+
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/ch6_2_risk_lovers.png}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{4. Extending the CAL: Leverage}
+    \framesubtitle{Risk Lovers}
+
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/ch6_max_risk_lovers_w.png}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{4. Extending the CAL: Leverage}
+    \framesubtitle{Cost of Leverage}
+
+    Leverage involves borrowing money in order purchase more assets.
+    Leverage makes it possible to attain higher expected returns, with additional risk.\\  
+    \vspace{1em}
+    Typically borrowing has an associated cost.
+    The cost depends on the riskiness of the assets being purchased (more on this below).
+    For a broad basket of equities, the cost of borrowing is typically close to the risk-free rate.
+    \vspace{1em}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{4. Extending the CAL: Leverage}
+    \framesubtitle{Cost of Leverage}
+
+    The slope of the line to the right of the CML is $\frac{E[r_{risky}] - 2 \cdot r_f}{\sigma_{risky}}$,
+    in order to account for the cost of borrowing.
+
+    \centering
+    \includegraphics[width=0.75\textwidth]{figures/ch6_1_cal_wleverage.png}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{4. Extending the CAL: Leverage}
+    \framesubtitle{Graphic Representation and Optimization}
+
+    Extending the CAL matters for risk-loving prefernces (low $A$ values).
+    Can consider leverage in cases when $w^*=100\%$.
+
+    \centering
+    \includegraphics[width=0.75\textwidth]{figures/ch6_1_cal_wleverage_opt.png}
+
+\end{frame}
+
+\begin{cautionframe}[t]
+    \frametitle{4. Extending the CAL: Leverage}
+    \framesubtitle{Assumptions in CAL Model}
+
+    Be careful, the capital allocation process described so far makes 
+    two very strong assumptions, 
+    both of which are based, in part, on a assumption of normally distributed returns:
+    \begin{enumerate}
+        \item Investor preferences are determined by \textit{only} the mean and variance of returns.   
+        Investors are "mean-variance optimizers."
+        \item The cost of leverage is \textit{only} the cost of borrowing (here $2*r_{f}$).
+    \end{enumerate}
+    In fact, investors probably also care about the probability of bankruptcy (probability in the tails).  
+    The true cost of leverage may be that it introduces a vulnerability  
+    that can exacerbate losses.
+
+\end{cautionframe}
+
+
+\begin{frame}[t]
+    \frametitle{4. Margin Calls}
+    \section{Margin Calls}
+    \framesubtitle{Buying Assets on Margin}
+
+    When investors borrow money to purchase asssets,  the lender (often a broker) typically requires them to post collateral or 'margin', which acts as surety for the lender.\\
+    \vspace{1em}
+    The margin requirements may vary with the riskiness of the assets being purchased.  For common stocks the requirements may be 50\% initial margin and then 30\% maintenance margin.\\
+    \vspace{1em}
+    If the stocks that were purchased fall in price, the value of the posted margin declines as well.  If the value falls below the maintenance margin, the investor is forced to post additional margin, or the broker will close the position.  This is known as a "margin call".
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{4. Margin Calls}
+    \framesubtitle{Margin Calls}
+
+    Margin is calculated as the owners' equity divided by the value of the assets owned in the account.\\
+    \vspace{1em}
+    If you have \$10,000 of equity to fund a margin account, assuming a 50\% initial margin, you can buy \$20,000 worth of assets.\\
+    \vspace{1em}
+    In order to see where the margin call would happen, note that maintenance margin requirement can be expressed as:
+    $$\frac{\$20,000 * (1+r) - \$10,000}{\$20,000 * (1+r)} > 30\%$$
+    If that requirement is violated, you must either deposit more equity or the positions will be closed at a loss.
+
+\end{frame}
+
+\begin{practiceframe}
+    \frametitle{4. Margin Calls}
+    \framesubtitle{Margin Calls}
+
+    Suppose an investor initially pays \$6,000 toward the purchase of \$10,000 worth of stock.   They borrowed the remaining \$4,000 from a broker.  
+    \begin{enumerate}
+        \item How much equity does the investor begin with in their margin account?   The margin is defined as the $\frac{\text{Equity}}{\text{Value of Stock}}$.   How much margin do they have?\\
+        \item If the stock falls by 30\%, how much margin does the investor have now?\\
+        \item If the investor has a maintenance margin of 30\%, what is the maximum amount the stock can fall before they need to post additional margin?  
+        \item What if the investor posts additional margin of 20\% and there is a 10\% maintenance margin?   What \% change in the stock will lead to a margin call?
+    \end{enumerate}
+\end{practiceframe}
+
+\begin{frame}[t]
+    \frametitle{4. Margin Calls}
+    \framesubtitle{Buying Assets on Margin, example}
+
+    \footnotesize
+    You buy \$100 of stock by borrowing \$50 from your broker.   The following table summarizes your results, ignoring interest costs for simplicity:\\
+    \begin{table}
+        \caption{Margin Trading Example: \$100 Stock, \$50 Equity, \$50 Borrowed}
+        \begin{tabular}{lcccc}
+        \toprule
+        Scenario & Stock Value & Equity Value & Return on Equity & Margin Call \\
+        \midrule
+        Initial & \$100 & \$50 & -- & NO \\
+        Stock +20\% & \$120 & \$70 & 40.0\% & NO \\
+        Stock +10\% & \$110 & \$60 & 20.0\% & NO \\
+        Stock -10\% & \$90 & \$40 & -20.0\% & NO \\
+        Stock -20\% & \$80 & \$30 & -40.0\% & NO \\
+        Stock -30\% & \$70 & \$20 & -60.0\% & YES \\
+        Stock -40\% & \$60 & \$10 & -80.0\% & YES \\
+        \bottomrule
+        \end{tabular}
+    \end{table}
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{4. LTCM in 1998}
+    \framesubtitle{}
+
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/ltcm.jpg}
+
+    \blfootnote{Source: \textit{When Genius Failed}, Roger Lowenstein, Random House, 2000}
+
+\end{frame}
+
+\end{document}
