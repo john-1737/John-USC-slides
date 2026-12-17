@@ -1,6 +1,6 @@
 \documentclass{beamer}
 
-\newcommand{\week}{Week 13-b}
+\newcommand{\week}{Options 2}
 
 \title{Options: Valuation}
 \subtitle{Reference: Bodie et al, Ch 21}
@@ -41,7 +41,6 @@
     \begin{enumerate}
         \item Embedded Options
         \item Market for Options
-        \item Put-Call Parity
         \item Option Valuation
             \begin{itemize}
                 \item Time Value
@@ -54,6 +53,7 @@
 
 \begin{frame}[t]
     \frametitle{1. Embedded Options}
+    \section{Embedded Options}
     \framesubtitle{Callable Bonds}
 
     A callable bond is a bond that gives the issuer the right (but not the obligation) to redeem the bond before its maturity date at a predetermined price.
@@ -147,28 +147,6 @@
 
 \begin{frame}[t]
     \frametitle{1. Embedded Options}
-    \framesubtitle{Warrants}
-
-    A warrant is a security that gives the holder the right to purchase shares of the issuing company at a fixed price (exercise price) for a specified period of time.
-
-    \textbf{Key Features:}
-    \begin{itemize}
-        \item \textbf{Long Maturity:} Typically 3-5 years (vs. months for options)
-        \item \textbf{Issued by Company:} Company creates new shares when exercised
-        \item \textbf{Dilution Effect:} Exercise increases total shares outstanding
-    \end{itemize}
-
-    \textbf{Warrants vs. Call Options:}
-    \begin{itemize}
-        \item \textbf{Source:} Warrants issued by company; calls created by investors
-        \item \textbf{Dilution:} Warrant exercise dilutes existing shareholders
-        \item \textbf{Proceeds:} Exercise price goes to company (warrants) vs. option writer (calls)
-    \end{itemize}
-
-\end{frame}
-
-\begin{frame}[t]
-    \frametitle{1. Embedded Options}
     \framesubtitle{Corporate Bonds as Short Put Options}
 
     Corporate bonds can be viewed as equivalent to buying a risk-free bond and selling a put option on the firm's assets.
@@ -202,6 +180,7 @@
 
 \begin{frame}[t]
     \frametitle{2. Market For Options}
+    \section{Market for Options}
     \framesubtitle{How Options Are Traded}
 
     \footnotesize
@@ -239,42 +218,10 @@
 \end{frame}
 
 
-\begin{frame}[t]
-    \frametitle{3. Put-Call Parity}
-    \framesubtitle{}
-
-    Notice that \textbf{buy call} strategy looks very similar to a \textbf{protective put}.\\
-    \vspace{1em}
-    \begin{minipage}{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{figures/ch20_1_buy_call.png}
-    \end{minipage}
-    \hfill
-    \begin{minipage}{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{figures/ch20_1_prot_put.png}
-    \end{minipage}
-
-\end{frame}
 
 \begin{frame}[t]
-    \frametitle{3. Put-Call Parity}
-    \framesubtitle{}
-
-    In order to make them exactly equal, we need to combine the call with a zero-coupon 
-    bond that returns the value of the strike.\\
-    $$C_0 + \frac{X}{(1+r_f)^T} = S_0 + P_0$$
-    Where $X$ is the zero-coupon bond with face value equal to the strike price.   One final detail is that 
-    the value of the stock ($S_0$) incorporates the right to dividends that are paid before the option expiry.  
-    We need to add those divdends to the left hand side to make these equal.
-    $$C_0 + \frac{X}{(1+r_f)^T} + PV(\text{dividends})= S_0 + P_0$$
-    Rearranging slightly gives us the expression of \textbf{put-call parity}
-    $$\boxed{P_0 = C_0 - S_0 + PV(X) + PV(\text{dividends})}$$
-
-\end{frame}
-
-\begin{frame}[t]
-    \frametitle{4. Option Valuation}
+    \frametitle{3. Option Valuation}
+    \section{Option Valuation}
     \framesubtitle{Time Value}
 
     The \textbf{intrisic value} of an option is the value of the option at the time of 
@@ -288,7 +235,7 @@
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{4. Option Valuation}
+    \frametitle{3. Option Valuation}
     \framesubtitle{NVDA calls}
 
     \centering
@@ -297,7 +244,7 @@
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{4. Option Valuation}
+    \frametitle{3. Option Valuation}
     \framesubtitle{NVDA calls}
 
     \centering
@@ -306,7 +253,7 @@
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{4. Option Valuation}
+    \frametitle{3. Option Valuation}
     \framesubtitle{Determinants of Call Option Value}
 
     \begin{table}
@@ -329,7 +276,7 @@
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{4. Option Valuation}
+    \frametitle{3. Option Valuation}
     \framesubtitle{NVDA calls - Change in Time to Expiry}
 
     \centering
@@ -338,7 +285,7 @@
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{4. Option Valuation}
+    \frametitle{3. Option Valuation}
     \framesubtitle{NVDA calls - Change in Volatility}
 
     \centering
@@ -347,7 +294,7 @@
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{4. Option Valuation}
+    \frametitle{3. Option Valuation}
     \framesubtitle{Black-Scholes-Merton}
 
     The value of a call option is given by the \textbf{Black-Scholes-Merton} formula:
@@ -362,7 +309,7 @@
 \end{frame}
 
 \begin{frame}[t]
-    \frametitle{4. Option Valuation}
+    \frametitle{3. Option Valuation}
     \framesubtitle{Greeks}
 
     The \textbf{greeks} of an option are how much the option 

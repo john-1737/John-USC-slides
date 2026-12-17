@@ -1,6 +1,6 @@
 \documentclass{beamer}
 
-\newcommand{\week}{Week 13-a}
+\newcommand{\week}{Options 1}
 
 \title{Options}
 \subtitle{Reference: Bodie et al, Ch 20}
@@ -47,71 +47,11 @@
 
 \end{frame}
 
-\begin{frame}[t]
-    \frametitle{Midterm}
-    \framesubtitle{}
-
-    \centering
-    \includegraphics[width=0.9\textwidth]{figures/midterm2.png}
-
-\end{frame}
-
-\begin{frame}[t]
-    \frametitle{Grades for Econ 457}
-    \framesubtitle{}
-
-    \begin{table}
-        \centering
-        \caption{Grades for Econ 457}
-        \begin{tblr}{
-            colspec = {Q[l,wd=2cm] Q[c,wd=2.cm]}
-        }
-        \toprule
-        Item & Percent of Total \\
-        \midrule
-        Homework & 25\% \\
-        Mid-term 1 & 20\% \\
-        Mid-term 2 & 20\% \\
-        Final & 35\% \\
-        \bottomrule
-        \end{tblr}
-    \end{table}
-
-\end{frame}
-
-\begin{frame}[t]
-    \frametitle{2. Economics 457}
-    \framesubtitle{Material Covered}
-
-    \vspace{-1em}
-
-        \begin{table}
-        \centering
-        \footnotesize  % Global font size for the table
-        \begin{tblr}{
-            colspec = {Q[l,wd=2cm] Q[c,wd=2cm] Q[l,wd=6cm]}
-        }
-        \toprule
-        Subject & Book Chapters & Sub-topics \\
-        \midrule
-        Intro & 5 & Measuring Returns, Distribution of Returns, Evaluating Returns \\
-        Portfolio Construction & 6, 7, 8 & Capital Allocation, Diversification, Index Model \\
-        Market Equilibrium & 9, 10, 11, 12 & CAPM, Fama-French Factors, Efficient Market Hypothesis \\
-        Fixed Income & 14, 15, 16 & Prices, Yields, Yield Curve, Duration and Convexity \\
-        Equity & 18 & Dividend Discount Models, Price-Earnings Ratios\\
-        Derivatives & 20, 21, 22, 23 & Futures, Swaps, Options \\
-        \bottomrule
-        \end{tblr}
-    \end{table}
-    \vfill
-    \footnotesize
-    Note, this is subject to change throughout the semester.
-
-\end{frame}
 
 \begin{frame}[t]
     \frametitle{1. Put and Call Options}
     \framesubtitle{Definitions}
+    \section{Put and Call Options}
 
     \textbf{Call Option}
     \begin{itemize}
@@ -120,6 +60,15 @@
         \item Holder will exercise only if the price of the security 
         is \textbf{above} the specified price.
     \end{itemize}
+    \vspace{2em}
+    
+    \textit{Example}: Say you need to buy a new iPhone one year from now. You are worried the price of iPhones may spike. If you buy a call option, you can buy an iPhone in one year (expiry) at a specified price (strike), regardless of what the market price is at that time.
+
+\end{frame}
+
+\begin{frame}[t]
+    \frametitle{1. Put and Call Options}
+    \framesubtitle{Definitions}
 
     \textbf{Put Option}
     \begin{itemize}
@@ -128,6 +77,9 @@
         \item Holder will exercise only if the price of the security 
         is \textbf{below} the specified price.
     \end{itemize}
+    \vspace{2em}
+
+    \textit{Example:} Let's say you are planning to sell your house in a year. But you are worried the price may fall. If you buy a put option, you can sell your house in one year (expiry) at a specified price (strike), regardless of what the price is at that time.
 
 \end{frame}
 
@@ -299,9 +251,52 @@
 
 \end{frame}
 
+\begin{practiceframe}[t]
+    \frametitle{1. Put and Call Options}
+    \framesubtitle{Practice}
+
+    Consider the following
+    \footnotesize
+    \begin{table}
+        \caption{MSFT Call and Put Prices, underlying = 295.71}
+        \begin{tabular}{c|ccc}
+        
+        \toprule
+        Expiration & Strike & Call & Put \\
+        \midrule
+        1-Oct-2021 & 290 & 9.43 & 3.63 \\
+        1-Oct-2021 & 300 & 3.60 & 7.82 \\
+        1-Oct-2021 & 310 & 1.08 & 15.28 \\
+         &&&\\
+         17-Dec-2021 & 290 & 17.25 & 11.72 \\
+         17-Dec-2021 & 300 & 11.75 & 16.25 \\
+         17-Dec-2021 & 310 & 7.62 & 22.05 \\
+          \bottomrule
+        \midrule
+        
+        \end{tabular}
+    \end{table}
+
+\end{practiceframe}
+
+\begin{practiceframe}[t]
+    \frametitle{1. Put and Call Options}
+    \framesubtitle{Practice}
+
+    \begin{enumerate}
+        \item Consider the call and option prices from the previous slide. What will be the proceeds and net profits to an investors who purchases the Dec expiration MSFT calls with exercise price of \$300 if the stock price at expiration is \$315? What is the stock price is \$285?
+        \item Now answer part (a) for an investor who purchases the December expiration put option with exercise price of \$300.
+        \item Why might one characterize both buying calls and writing puts as "bullish" strategies?  What is the difference between them?
+        \item Why might one characterize both buying puts and writing calls as "bearish" strategies? What is the difference between them?
+
+    \end{enumerate}
+
+\end{practiceframe}
+
 \begin{frame}[t]
     \frametitle{2. Options v. Stock Investments}
     \framesubtitle{}
+    \section{Options v. Stock Investments}
 
     When would you purchase a call option rather than buy shares of stock directly?
 
@@ -345,23 +340,23 @@
     \frametitle{2. Options v. Stock Investments}
     \framesubtitle{}
 
+    \footnotesize
         \begin{table}[h]
         \centering
         \caption{Portfolio Value by Portfolio Strategy}
-        \begin{tabular}{|p{2cm}|c|c|c|c|c|c|}
-        \hline
-        & \multicolumn{6}{c|}{\textbf{Stock Price}} \\
-        \hline
+        \begin{tabular}{p{3cm}|cccccc}
+        \toprule
+        & \multicolumn{6}{c}{\textbf{Stock Price}} \\
         \textbf{Portfolio} & \textbf{\$95} & \textbf{\$100} & \textbf{\$105} & \textbf{\$110} & \textbf{\$115} & \textbf{\$120} \\
-        \hline
+        \midrule
         Portfolio A: All stock & \$9.5k & \$10k & \$10.5k & \$11k & \$11.5k & \$12k \\
-        \hline
-        Portfolio B: All options & 0 & 0 & 5k & 10k & 15k & 20k \\
-        \hline
+        Portfolio B: All options & -10k & -10k & -5k & 0 & 5k & 20k \\
         Portfolio C: Call + T-bills & 9.27k & 9.27k & 9.77k & 10.27k & 10.77k & 11.27k \\
-        \hline
+        \bottomrule
         \end{tabular}
         \end{table}
+
+        Note: Also remember t
     
 \end{frame}
 
@@ -369,21 +364,19 @@
     \frametitle{2. Options v. Stock Investments}
     \framesubtitle{}
 
+    \footnotesize
     \begin{table}[h]
     \centering
     \caption{Rate of Return by Portfolio Strategy}
-    \begin{tabular}{|p{2cm}|c|c|c|c|c|c|}
-    \hline
-    & \multicolumn{6}{c|}{\textbf{Stock Price}} \\
-    \hline
-    \textbf{Portfolio} & \textbf{\$95} & \textbf{\$100} & \textbf{\$105} & \textbf{\$110} & \textbf{\$115} & \textbf{\$120} \\
-    \hline
+        \begin{tabular}{p{3cm}|cccccc}
+        \toprule
+        & \multicolumn{6}{c}{\textbf{Stock Price}} \\
+        \textbf{Portfolio} & \textbf{\$95} & \textbf{\$100} & \textbf{\$105} & \textbf{\$110} & \textbf{\$115} & \textbf{\$120} \\
+    \midrule
     Portfolio A: All stock & -5\% & 0\% & 5\% & 10\% & 15\% & 20\% \\
-    \hline
     Portfolio B: All options & -100\% & -100\% & -50\% & 0.0\% & 50\% & 100\% \\
-    \hline
     Portfolio C: Call + T-bills & -7.3\% & -7.3\% & -2.3\% & 2.7\% & 7.7\% & 12.7\% \\
-    \hline
+    \bottomrule
     \end{tabular}
     \end{table}
         
@@ -392,6 +385,7 @@
 \begin{frame}[t]
     \frametitle{3. Common Option Strategies}
     \framesubtitle{}
+    \section{Common Option Strategies}
 
     \centering
     \includegraphics[width=0.8\textwidth]{figures/ch20_option_strategies.png}
@@ -623,38 +617,50 @@
 \end{frame}
 
 \begin{practiceframe}[t]
-    \frametitle{5. Practice}
-    \framesubtitle{}
+    \frametitle{3. Common Option Strategies}
+    \subsection{Practice}
+    \framesubtitle{Practice}
 
     \begin{enumerate}
-        \item[1. ] What are the trade-offs facing an investor who is consider buying a put option on an existing 
-        portfolio?
-        \item[2. ] What are the trade-offs facing an investor who is considering writing a call option on an 
-        existing portfolio?
-        \item[3. ] You expect that a stock will break out of its recent range.   You don't know which direction. 
+        \item What are the trade-offs facing an investor who is considering buying a put option on an existing portfolio?
+        \item What are the trade-offs facing an investor who is considering writing a call option on an existing portfolio?
+        \item You expect that a stock will break out of its recent range.   You don't know which direction. 
         What is a simple options strategy to position for your view?   Assuming that at-the-money puts and calls both 
         cost \$1, how much does the stock need to move in order for your strategy to be profitable.
-        \item[4. ] In what ways is owning a corporate bond similar to selling a put option?
+        \item In what ways is owning a corporate bond similar to selling a put option?
 
     \end{enumerate}
 
 \end{practiceframe}
 
 \begin{practiceframe}[t]
-    \frametitle{5. Practice}
-    \framesubtitle{}
+    \frametitle{3. Common Option Strategies}
+    \framesubtitle{Practice}
 
     \begin{enumerate}
-        \item[5. ] You sell a call option with $X=50$ and buy a call option with $X=60$.   The options are on the same 
+     \setcounter{enumi}{4}
+        \item You sell a call option with $X=50$ and buy a call option with $X=60$.   The options are on the same 
         stock and have the same expiration.   One of the calls sells for \$3 and the other sells for \$9.   Draw the 
         payoff graph for this strategy at option expiration.   What is the breakeven point for this strategy?   Is the investor 
         bullish or bearish on the stock?
-        \item[6. ] An investor purchases a stock fo \$28 and a put for \$0.50 with a strike price of \$35.   The 
+        \item An investor purchases a stock fo \$28 and a put for \$0.50 with a strike price of \$35.   The 
         investor also sells a call for \$0.50 with a strike price of \$40.   What are the maximum possible profit 
         and loss for this position?  Draw the profit and loss diagram for this strategy as a function of the stock 
         price at expiration.
     \end{enumerate}
 
 \end{practiceframe}
+
+\begin{practiceframe}[t]
+    \frametitle{3. Common Option Strategies}
+    \framesubtitle{Practice}
+
+    \begin{enumerate}
+         \setcounter{enumi}{6}
+        \item A collar is a combination of (1) owning the underlying security, (2) purchasing out of the money put options and (3) selling out of the money call option. Graph the payoff diagram at time of expiration for a collar. 
+         
+    \end{enumerate}
+
+\end{frame}
 
 \end{document}
